@@ -1,0 +1,707 @@
+{
+  "generado": "2026-10-30",
+  "capas": [
+    {
+      "id": "distritos-locales",
+      "grupo": "Política",
+      "nombre": "Distritos locales",
+      "estado": "disponible",
+      "tipo": "poligono",
+      "archivo": "distritos_locales_iecm_2025.geojson",
+      "color": "#f07818",
+      "colorLinea": "#ffffff",
+      "etiqueta": "distrito",
+      "fuente": "IECM, distritación local",
+      "fecha": "2025"
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "prep-2024",
+      "grupo": "Política",
+      "nombre": "Margen de competencia · PREP 2024",
+      "tipo": "area",
+      "archivo": "prep_2024.pmtiles",
+      "opacidad": 0.6,
+      "nota": "Margen del primer lugar sobre el segundo, por sección electoral.",
+      "clases": [
+        {
+          "valor": 1,
+          "etiqueta": "0–10 %",
+          "color": "#ffbebe",
+          "grupo": "Gana MORENA-PT-PVEM"
+        },
+        {
+          "valor": 2,
+          "etiqueta": "10–20 %",
+          "color": "#ff7f7f",
+          "grupo": "Gana MORENA-PT-PVEM"
+        },
+        {
+          "valor": 3,
+          "etiqueta": "20–30 %",
+          "color": "#ff0000",
+          "grupo": "Gana MORENA-PT-PVEM"
+        },
+        {
+          "valor": 4,
+          "etiqueta": "30–40 %",
+          "color": "#e60000",
+          "grupo": "Gana MORENA-PT-PVEM"
+        },
+        {
+          "valor": 5,
+          "etiqueta": "40–50 %",
+          "color": "#a80000",
+          "grupo": "Gana MORENA-PT-PVEM"
+        },
+        {
+          "valor": 6,
+          "etiqueta": "> 50 %",
+          "color": "#730000",
+          "grupo": "Gana MORENA-PT-PVEM"
+        },
+        {
+          "valor": 7,
+          "etiqueta": "0–10 %",
+          "color": "#bed2ff",
+          "grupo": "Gana PAN-PRI-PRD"
+        },
+        {
+          "valor": 8,
+          "etiqueta": "10–20 %",
+          "color": "#73b2ff",
+          "grupo": "Gana PAN-PRI-PRD"
+        },
+        {
+          "valor": 9,
+          "etiqueta": "20–30 %",
+          "color": "#0070ff",
+          "grupo": "Gana PAN-PRI-PRD"
+        },
+        {
+          "valor": 10,
+          "etiqueta": "30–40 %",
+          "color": "#005ce6",
+          "grupo": "Gana PAN-PRI-PRD"
+        },
+        {
+          "valor": 11,
+          "etiqueta": "40–50 %",
+          "color": "#004da8",
+          "grupo": "Gana PAN-PRI-PRD"
+        },
+        {
+          "valor": 12,
+          "etiqueta": "> 50 %",
+          "color": "#002673",
+          "grupo": "Gana PAN-PRI-PRD"
+        },
+        {
+          "valor": 13,
+          "etiqueta": "Sin contabilizar",
+          "color": "#ffffff"
+        },
+        {
+          "valor": 14,
+          "etiqueta": "Empate",
+          "color": "#e1e1e1"
+        },
+        {
+          "valor": 15,
+          "etiqueta": "Nulos",
+          "color": "#686868"
+        },
+        {
+          "valor": 16,
+          "etiqueta": "Sin datos",
+          "color": "#ffffd9"
+        }
+      ]
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "ids",
+      "grupo": "Índice de Desarrollo Social",
+      "nombre": "IDS por manzana",
+      "tipo": "area",
+      "archivo": "ids_manzanas.pmtiles",
+      "opacidad": 0.7,
+      "clases": [
+        {
+          "valor": "Muy bajo",
+          "etiqueta": "Muy bajo",
+          "color": "#5e3b83"
+        },
+        {
+          "valor": "Bajo",
+          "etiqueta": "Bajo",
+          "color": "#cd5c97"
+        },
+        {
+          "valor": "Medio",
+          "etiqueta": "Medio",
+          "color": "#ce6b70"
+        },
+        {
+          "valor": "Alto",
+          "etiqueta": "Alto",
+          "color": "#c699b1"
+        },
+        {
+          "valor": "Muy alto",
+          "etiqueta": "Muy alto",
+          "color": "#c9dee3"
+        },
+        {
+          "valor": "Sin información",
+          "etiqueta": "Sin información",
+          "color": "#bdbdbd",
+          "propuesta": true
+        }
+      ]
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "metro",
+      "grupo": "Movilidad",
+      "nombre": "Metro",
+      "descripcion": "Líneas y estaciones",
+      "tipo": "linea",
+      "archivo": "metro_lineas.geojson",
+      "ancho": 4,
+      "clases": [
+        {
+          "valor": "1",
+          "etiqueta": "Línea 1",
+          "color": "#f16d9a"
+        },
+        {
+          "valor": "2",
+          "etiqueta": "Línea 2",
+          "color": "#0079c1"
+        },
+        {
+          "valor": "3",
+          "etiqueta": "Línea 3",
+          "color": "#bcb200"
+        },
+        {
+          "valor": "4",
+          "etiqueta": "Línea 4",
+          "color": "#75c7b9"
+        },
+        {
+          "valor": "5",
+          "etiqueta": "Línea 5",
+          "color": "#ffdd00"
+        },
+        {
+          "valor": "6",
+          "etiqueta": "Línea 6",
+          "color": "#ee3124"
+        },
+        {
+          "valor": "7",
+          "etiqueta": "Línea 7",
+          "color": "#f58025"
+        },
+        {
+          "valor": "8",
+          "etiqueta": "Línea 8",
+          "color": "#00a160"
+        },
+        {
+          "valor": "9",
+          "etiqueta": "Línea 9",
+          "color": "#591f00"
+        },
+        {
+          "valor": "12",
+          "etiqueta": "Línea 12",
+          "color": "#ccae62"
+        },
+        {
+          "valor": "A",
+          "etiqueta": "Línea A",
+          "color": "#92278f"
+        },
+        {
+          "valor": "B",
+          "etiqueta": "Línea B",
+          "color": "#bec0c2"
+        }
+      ],
+      "leyenda": "insignias",
+      "partes": [
+        {
+          "tipo": "icono",
+          "archivo": "metro_estaciones.geojson"
+        }
+      ],
+      "nota": "Estaciones: Datos Abiertos CDMX, Líneas y Estaciones del STC Metro (2021); pictogramas del STC."
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "metrobus",
+      "grupo": "Movilidad",
+      "nombre": "Metrobús",
+      "descripcion": "Líneas y estaciones",
+      "tipo": "linea",
+      "archivo": "metrobus_lineas.geojson",
+      "color": "#b5121b",
+      "ancho": 2.2,
+      "propuesta": true,
+      "partes": [
+        {
+          "tipo": "punto",
+          "archivo": "metrobus_estaciones.geojson",
+          "color": "#b5121b",
+          "borde": "#ffffff",
+          "tamano": 3,
+          "desde": 12
+        }
+      ]
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "cablebus",
+      "grupo": "Movilidad",
+      "nombre": "Cablebús",
+      "tipo": "linea",
+      "archivo": "cablebus_lineas.geojson",
+      "color": "#d81878",
+      "ancho": 3.5,
+      "propuesta": true
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "trolebus",
+      "grupo": "Movilidad",
+      "nombre": "Trolebús",
+      "tipo": "linea",
+      "archivo": "trolebus_lineas.geojson",
+      "color": "#0057b8",
+      "ancho": 2.5,
+      "propuesta": true
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "rtp",
+      "grupo": "Movilidad",
+      "nombre": "RTP",
+      "tipo": "linea",
+      "archivo": "rtp_rutas.geojson",
+      "color": "#00843d",
+      "ancho": 1.6,
+      "propuesta": true
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "ciclovias",
+      "grupo": "Movilidad",
+      "nombre": "Infraestructura ciclista",
+      "tipo": "linea",
+      "archivo": "ciclovias.geojson",
+      "color": "#6aa84f",
+      "ancho": 2,
+      "propuesta": true
+    },
+    {
+      "estado": "disponible",
+      "fuente": "IPDP 2023 · SOBSE, Inteligencia territorial",
+      "id": "indice-movilidad",
+      "grupo": "Movilidad",
+      "nombre": "Accesibilidad al transporte",
+      "predeterminada": false,
+      "tipo": "area",
+      "archivo": "indice_movilidad.pmtiles",
+      "opacidad": 0.55,
+      "clases": [
+        {
+          "valor": "SIN ACCESO",
+          "etiqueta": "Sin acceso",
+          "color": "#ff0000"
+        },
+        {
+          "valor": "ACCESO MODERADO",
+          "etiqueta": "Acceso moderado",
+          "color": "#ffff64"
+        },
+        {
+          "valor": "ACCESIBLE",
+          "etiqueta": "Accesible",
+          "color": "#38a800"
+        }
+      ],
+      "propuesta": true
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "carpetas-fgj",
+      "grupo": "Seguridad",
+      "nombre": "Carpetas de investigación FGJ 2014–2025",
+      "tipo": "area",
+      "archivo": "carpetas_fgj.pmtiles",
+      "opacidad": 0.65,
+      "clases": [
+        {
+          "valor": "Muy bajo",
+          "etiqueta": "Muy bajo · 1–10 carpetas",
+          "color": "#ffebd6"
+        },
+        {
+          "valor": "Bajo",
+          "etiqueta": "Bajo · 11–31 carpetas",
+          "color": "#f0bc9c"
+        },
+        {
+          "valor": "Medio",
+          "etiqueta": "Medio · 32–60 carpetas",
+          "color": "#e08465"
+        },
+        {
+          "valor": "Alto",
+          "etiqueta": "Alto · 61–101 carpetas",
+          "color": "#d14734"
+        },
+        {
+          "valor": "Muy alto",
+          "etiqueta": "Muy alto · más de 101 carpetas",
+          "color": "#c40a0a"
+        }
+      ],
+      "propuesta": true,
+      "nota": "Celdas sin carpetas de investigación: sin color."
+    },
+    {
+      "estado": "disponible",
+      "fuente": "INEGI 2022 · SOBSE, Inteligencia territorial",
+      "id": "subsidencia",
+      "grupo": "Riesgos",
+      "nombre": "Subsidencia",
+      "tipo": "area",
+      "archivo": "subsidencia.pmtiles",
+      "opacidad": 0.55,
+      "clases": [
+        {
+          "valor": "0 - 5 cm",
+          "etiqueta": "0 - 5 cm",
+          "color": "#ffff99"
+        },
+        {
+          "valor": "5 - 10 cm",
+          "etiqueta": "5 - 10 cm",
+          "color": "#ffff66"
+        },
+        {
+          "valor": "10 - 15 cm",
+          "etiqueta": "10 - 15 cm",
+          "color": "#ffcc66"
+        },
+        {
+          "valor": "15 - 20 cm",
+          "etiqueta": "15 - 20 cm",
+          "color": "#ff9966"
+        },
+        {
+          "valor": "20 - 25 cm",
+          "etiqueta": "20 - 25 cm",
+          "color": "#ff6666"
+        },
+        {
+          "valor": "25 - 30 cm",
+          "etiqueta": "25 - 30 cm",
+          "color": "#cc6699"
+        },
+        {
+          "valor": "30 - 35 cm",
+          "etiqueta": "30 - 35 cm",
+          "color": "#993399"
+        },
+        {
+          "valor": "35 - 40 cm",
+          "etiqueta": "35 - 40 cm",
+          "color": "#660066"
+        }
+      ]
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE · CERG Iztapalapa, grietas 2026",
+      "id": "grietas",
+      "grupo": "Riesgos",
+      "nombre": "Grietas",
+      "tipo": "linea",
+      "archivo": "grietas.geojson",
+      "ancho": 1.8,
+      "clases": [
+        {
+          "valor": "Verificada",
+          "etiqueta": "Verificada",
+          "color": "#fa3411"
+        },
+        {
+          "valor": "Inferida",
+          "etiqueta": "Inferida",
+          "color": "#ffa38f",
+          "propuesta": true
+        }
+      ]
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "encharcamiento",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Zonas de encharcamiento",
+      "tipo": "anillo",
+      "archivo": "encharcamiento.geojson",
+      "color": "#449fb9",
+      "centro": "#000000"
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "laderas",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Susceptibilidad de laderas",
+      "tipo": "area",
+      "archivo": "laderas.pmtiles",
+      "opacidad": 0.6,
+      "clases": [
+        {
+          "valor": "Baja",
+          "etiqueta": "Baja",
+          "color": "#7ec75a"
+        },
+        {
+          "valor": "Media",
+          "etiqueta": "Media",
+          "color": "#ffff59"
+        },
+        {
+          "valor": "Alta",
+          "etiqueta": "Alta",
+          "color": "#ff5959"
+        }
+      ]
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "geotecnia",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Zonificación geotécnica",
+      "tipo": "area",
+      "archivo": "geotecnia.geojson",
+      "opacidad": 0.55,
+      "clases": [
+        {
+          "valor": "ZONA I LOMAS",
+          "etiqueta": "Zona I Lomas",
+          "color": "#9b7a4f"
+        },
+        {
+          "valor": "ZONA II TRANSICION",
+          "etiqueta": "Zona II Transición",
+          "color": "#dabf92"
+        },
+        {
+          "valor": "ZONA III LACUSTRE",
+          "etiqueta": "Zona III Lacustre",
+          "color": "#bfd4de"
+        }
+      ]
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "geologia",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Geología",
+      "tipo": "area",
+      "archivo": "geologia.geojson",
+      "opacidad": 0.55,
+      "clases": [
+        {
+          "valor": "Aluvial",
+          "etiqueta": "Aluvial",
+          "color": "#ffffd3"
+        },
+        {
+          "valor": "Andesita",
+          "etiqueta": "Andesita",
+          "color": "#64bab7"
+        },
+        {
+          "valor": "Basalto",
+          "etiqueta": "Basalto",
+          "color": "#ff4c50"
+        },
+        {
+          "valor": "Basalto-Brecha volcánica básica",
+          "etiqueta": "Basalto-Brecha volcánica básica",
+          "color": "#ae6fd8"
+        },
+        {
+          "valor": "Brecha volcánica básica",
+          "etiqueta": "Brecha volcánica básica",
+          "color": "#d79680"
+        },
+        {
+          "valor": "Brecha volcánica intermedia",
+          "etiqueta": "Brecha volcánica intermedia",
+          "color": "#d9bc82"
+        },
+        {
+          "valor": "Lacustre",
+          "etiqueta": "Lacustre",
+          "color": "#9ec99c"
+        },
+        {
+          "valor": "Toba básica",
+          "etiqueta": "Toba básica",
+          "color": "#fcd2d5"
+        },
+        {
+          "valor": "Toba básica-Brecha volcánica básica",
+          "etiqueta": "Toba básica-Brecha volcánica básica",
+          "color": "#d26969"
+        },
+        {
+          "valor": "Volcanoclástico",
+          "etiqueta": "Volcanoclástico",
+          "color": "#d1cc71"
+        }
+      ]
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "sismos",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Sismos 1900–2026",
+      "tipo": "punto",
+      "archivo": "sismos.geojson",
+      "clases": [
+        {
+          "valor": "Menor a 1",
+          "etiqueta": "Menor a 1",
+          "color": "#bae6f8",
+          "tamano": 2.5
+        },
+        {
+          "valor": "De 1 a 1.9",
+          "etiqueta": "De 1 a 1.9",
+          "color": "#01ffc3",
+          "tamano": 3
+        },
+        {
+          "valor": "De 2 a 2.9",
+          "etiqueta": "De 2 a 2.9",
+          "color": "#df76ff",
+          "tamano": 4
+        },
+        {
+          "valor": "De 3 a 3.9",
+          "etiqueta": "De 3 a 3.9",
+          "color": "#c800fe",
+          "tamano": 6
+        },
+        {
+          "valor": "4",
+          "etiqueta": "4",
+          "color": "#8702ab",
+          "tamano": 8.5
+        }
+      ]
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "minas",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Minas",
+      "tipo": "simbolo",
+      "simbolo": "mina",
+      "archivo": "minas.geojson",
+      "color": "#ffc000"
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "presas",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Presas",
+      "tipo": "simbolo",
+      "simbolo": "presa",
+      "archivo": "presas.geojson",
+      "color": "#00c5ff",
+      "borde": "#000000"
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "alta-tension",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Líneas de alta tensión",
+      "tipo": "linea",
+      "archivo": "alta_tension_lineas.geojson",
+      "color": "#95c546",
+      "ancho": 2
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "torres",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Torres de alta tensión",
+      "tipo": "simbolo",
+      "simbolo": "torre",
+      "archivo": "alta_tension_torres.geojson",
+      "color": "#ffc290"
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "gas-natural",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Cobertura de gas natural",
+      "tipo": "area",
+      "archivo": "gas_natural.geojson",
+      "color": "#ffff00",
+      "opacidad": 0.4
+    },
+    {
+      "estado": "disponible",
+      "fuente": "SOBSE, Inteligencia territorial",
+      "id": "corrientes",
+      "grupo": "Riesgos",
+      "predeterminada": false,
+      "nombre": "Corrientes de agua",
+      "tipo": "linea",
+      "archivo": "corrientes_agua.pmtiles",
+      "color": "#073763",
+      "ancho": 1.4
+    }
+  ]
+}

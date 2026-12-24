@@ -1,0 +1,36 @@
+# MapLibre uses ES modules for its worker and shared dependency.
+# Hostinger must serve both as JavaScript, not text/plain.
+AddType text/javascript .mjs
+
+# Las obras ya no son un archivo: llegan en vivo del API (server/, reportes_ps).
+# Datos estáticos que quedan (capas.json): el equipo los reemplaza en el
+# servidor; el navegador debe preguntar siempre si cambiaron.
+<IfModule mod_headers.c>
+  # La página (30 nov 2026): el navegador pregunta siempre si hay versión nueva.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(csv|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+AddType text/csv .csv
+
+# Capas de análisis territorial: GeoJSON comprimido en tránsito (≈5× menos).
+AddType application/geo+json .geojson
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/geo+json application/json text/csv
+</IfModule>
+
+# Teselas vectoriales (.pmtiles): el visor pide rangos de bytes; no comprimir.
+<FilesMatch "\.pmtiles$">
+  SetEnv no-gzip 1
+  Header unset Content-Encoding
+</FilesMatch>
+
+# Quien entre por www. se pasa al dominio sin www (la misma regla que UTOPÍAS).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.plataformasobse\.info$ [NC]
+  RewriteRule ^(.*)$ https://plataformasobse.info/OBRAS/$1 [R=301,L]
+</IfModule>

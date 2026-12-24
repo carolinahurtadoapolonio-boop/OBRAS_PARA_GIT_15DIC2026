@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#672c7b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Visor de Obras SOBSE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta de campo para revisar obras
+   IDEA el visor SIG-SOBSE en el bolsillo: mapa primero, hojas que suben desde abajo
+   PICTURE el mapa a pantalla completa con las obras reales (puntos, líneas, polígonos)
+   COLOUR la del visor de escritorio: papel #fcfafd, tinta #1d1424, morado #672c7b, franja de color, estatus y ejes del visor
+   TYPE Roboto
+   LAYOUT teléfono: mapa + barra inferior + hoja; escritorio: hoja fija a la izquierda */
+:root{color-scheme:light dark;--bg:light-dark(#fffdff,#17111b);--ink:light-dark(#1d1424,#f1eaf4);--sec:light-dark(#6f6478,#b3a7bb);--line:light-dark(#e9e2ee,#33283a);--soft:light-dark(#f5f0f7,#221a28);--acc:light-dark(#672c7b,#d6a3e8);--acc-on:light-dark(#ffffff,#1d1424);--acc-bg:light-dark(#efe4f3,#3a2445);--ok:light-dark(#15803d,#4ade80);--inau:light-dark(#1d4ed8,#7aa2ff);--warn:light-dark(#8a6400,#fcd34d);--bad:light-dark(#b91c1c,#f87171);--ok-bg:light-dark(#e3f6ea,#123020);--inau-bg:light-dark(#e3ebff,#17244a);--warn-bg:light-dark(#fff6d6,#33290a);--bad-bg:light-dark(#fde7e7,#3a1717);--ok-c:#16a34a;--inau-c:#2563eb;--warn-c:#eab308;--bad-c:#dc2626;--franja:linear-gradient(90deg,#843090 0 17%,#d81878 17% 34%,#f07818 34% 50%,#fccc00 50% 67%,#9cc018 67% 84%,#007878 84%);--shadow:0 0 0 1px rgb(77 31 94 / .07),0 18px 44px -22px rgb(53 18 66 / .42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Roboto,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#mapa{position:fixed;inset:0;background:light-dark(#EEF1F4,#0E141A)}
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent;font-family:Roboto,sans-serif}
+.leaflet-tile,.leaflet-marker-icon{user-select:none;-webkit-user-drag:none}
+.leaflet-container img.leaflet-tile{max-width:none!important;max-height:none!important;width:256px;height:256px}
+.leaflet-tile{visibility:hidden}.leaflet-tile-loaded{visibility:inherit}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}
+.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile{transition:none}
+.leaflet-zoom-hide{visibility:hidden}
+.leaflet-marker-icon,.leaflet-pane>svg path{pointer-events:none}
+.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive{pointer-events:auto;cursor:pointer}
+.leaflet-cluster-anim .leaflet-marker-icon{transition:transform .3s ease-out,opacity .3s ease-in}
+.leaflet-bottom{position:absolute;bottom:calc(76px + env(safe-area-inset-bottom,0px));right:0;z-index:800}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--bg) 80%,transparent);font-size:10px;padding:1px 6px;color:var(--sec)}
+.leaflet-control-attribution a{color:var(--sec)}
+.pin{display:grid;place-items:center;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.grupo{display:grid;place-items:center;border-radius:50%;background:#672c7b;color:#fff;font-weight:900;font-size:13px;border:4px solid color-mix(in srgb,#fff 70%,transparent);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.arriba{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px;z-index:900;pointer-events:none}
+.arriba>*{pointer-events:auto}
+.logo{position:relative;display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 14px 12px 8px;box-shadow:var(--shadow);overflow:hidden}
+.logo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--franja)}
+.logo b{display:grid;place-items:center;height:32px;padding:0 8px;border-radius:9px;background:var(--acc);color:var(--acc-on);font-size:12px;font-weight:900;letter-spacing:.04em}
+.logo span{display:flex;flex-direction:column;line-height:1.15}.logo small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#843090}.logo strong{font-size:15px;font-weight:900;color:var(--acc)}
+.flotantes{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:900;align-items:flex-end}
+.redondo{width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink)}
+.rapido{height:44px;border-radius:22px;border:0;padding:0 16px;background:var(--bg);color:var(--acc);font-weight:700;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;font-size:14px}
+.rapido i{width:12px;height:12px;border-radius:50%;background:var(--warn-c);flex:none}
+.rapido[aria-pressed=true]{background:var(--acc);color:var(--acc-on)}
+.aviso{position:fixed;left:50%;transform:translateX(-50%);top:calc(72px + env(safe-area-inset-top,0px));z-index:1200;max-width:min(360px,calc(100vw - 32px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+nav.barra{position:fixed;left:0;right:0;bottom:0;z-index:1100;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(8px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}
+nav.barra button{min-height:56px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--sec);border-radius:12px}
+nav.barra button[aria-pressed=true]{color:var(--acc)}
+nav.barra button[aria-pressed=true] svg{background:var(--acc-bg);border-radius:10px}
+nav.barra svg{width:44px;height:28px;padding:3px 10px}
+.hoja{position:fixed;left:0;right:0;bottom:0;z-index:1000;height:var(--alto,0px);background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -8px 32px rgba(23,33,43,.16);display:flex;flex-direction:column;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.hoja.arrastre{transition:none}
+.asa{height:28px;display:grid;place-items:center;touch-action:none;cursor:grab;border:0;background:none;width:100%;flex:none}
+.asa::before{content:"";width:40px;height:5px;border-radius:3px;background:var(--line)}
+.cab{display:flex;align-items:center;gap:8px;padding:0 max(20px,env(safe-area-inset-left,0px)) 12px;flex:none}
+.cab h2{margin:0;font-size:20px;font-weight:800;flex:1;letter-spacing:-.01em}
+.cerrar{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center}
+.cuerpo{overflow-y:auto;padding:0 max(20px,env(safe-area-inset-left,0px)) 20px;flex:1;overscroll-behavior:contain}
+.etq{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sec);margin:18px 0 8px}
+.pestanas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.pestanas button{min-height:40px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:600;color:var(--sec)}
+.pestanas button[aria-selected=true]{background:var(--bg);color:var(--acc);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.fila{display:flex;align-items:center;gap:10px}
+.contador{font-size:13px;color:var(--sec)}.contador b{color:var(--ink);font-size:15px}
+.txt-btn{min-height:44px;border:0;background:none;color:var(--acc);font-weight:700;font-size:13px;padding:0 4px}
+.grupo-capas{border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.grupo-capas>button{width:100%;min-height:52px;border:0;background:var(--soft);display:flex;align-items:center;gap:10px;padding:0 14px;font-weight:700;font-size:14px;text-align:left}
+.grupo-capas>button span{flex:1}
+.grupo-capas>button small{font-weight:600;color:var(--sec);font-size:12px}
+.grupo-capas>button svg{transition:transform .2s}
+.grupo-capas>button[aria-expanded=false] svg{transform:rotate(-90deg)}
+.capa{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px;border-top:1px solid var(--line)}
+.capa .geo{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--soft)}
+.capa .nom{flex:1;font-size:14px;font-weight:600;line-height:1.25}
+.capa .nom small{display:block;font-weight:500;color:var(--sec);font-size:12px}
+.sw{position:relative;width:48px;height:44px;flex:none;border:0;background:none;padding:0}
+.sw::before{content:"";position:absolute;left:2px;top:10px;width:44px;height:24px;border-radius:12px;background:var(--line);transition:background .2s}
+.sw::after{content:"";position:absolute;left:5px;top:13px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true]::before{background:var(--acc)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{border:2px solid transparent;border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;background:var(--soft);min-height:104px}
+.kpi b{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.kpi i{width:10px;height:10px;border-radius:50%;flex:none}
+.kpi small{font-size:12px;color:var(--sec)}
+.kpi[aria-pressed=true]{border-color:currentColor}
+.kpi.ok{background:var(--ok-bg);color:var(--ok)}.kpi.inau{background:var(--inau-bg);color:var(--inau)}.kpi.warn{background:var(--warn-bg);color:var(--warn)}.kpi.bad{background:var(--bad-bg);color:var(--bad)}.kpi.tot{color:var(--acc-on);background:var(--acc);grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.kpi.tot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--franja)}.kpi.tot b{font-size:34px}.kpi.tot small{color:inherit;opacity:.85}
+.kpi.ok i{background:var(--ok-c)}.kpi.inau i{background:var(--inau-c)}.kpi.warn i{background:var(--warn-c)}.kpi.bad i{background:var(--bad-c)}.kpi.tot i{display:none}
+.barra-est{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-top:14px}
+.reparto{display:flex;flex-direction:column;gap:8px}
+.rep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13px}
+.rep div{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.rep div i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.buscar{display:flex;align-items:center;gap:8px;height:48px;border-radius:14px;border:1.5px solid var(--line);padding:0 12px;background:var(--bg)}
+.buscar:focus-within{border-color:var(--acc)}
+.buscar input{flex:1;border:0;outline:0;background:none;font-size:16px;height:100%}
+.res{display:flex;flex-direction:column;margin-top:8px}
+.res button{min-height:60px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;display:flex;align-items:center;gap:12px;padding:8px 2px}
+.res button span{flex:1}.res b{display:block;font-size:14px;font-weight:700}.res small{display:block;font-size:12px;color:var(--sec)}
+.res mark{background:var(--acc-bg);color:var(--acc);border-radius:3px}
+.punto{width:12px;height:12px;border-radius:50%;flex:none}
+.estado{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 12px;color:var(--sec);font-size:14px}
+.estado strong{color:var(--ink);font-size:15px}
+.estado .ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+.estado.error .ico{background:var(--bad-bg);color:var(--bad)}
+.estado button{min-height:44px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-on);font-weight:700;padding:0 18px;margin-top:6px}
+.esq{border-radius:12px;background:linear-gradient(90deg,var(--soft) 30%,var(--line) 50%,var(--soft) 70%);background-size:300% 100%;animation:brillo 1.2s linear infinite}
+@keyframes brillo{from{background-position:100% 0}to{background-position:0 0}}
+.ficha-tit{font-size:22px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--soft)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.inau{background:var(--inau-bg);color:var(--inau)}.chip.eje{color:#1d1424}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.avance{margin-top:14px}
+.avance .fila{justify-content:space-between;font-size:13px;font-weight:600}
+.avance .fila b{font-size:18px;font-weight:800}
+.avance div.t{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:6px}.avance div.t i{display:block;height:100%;border-radius:5px}
+dl.datos{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 14px;margin:0;font-size:14px}
+dl.datos dt{color:var(--sec);font-size:13px}dl.datos dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.tarjeta{border:1px solid var(--line);border-radius:14px;padding:14px}
+.monto{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.inds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ind{border-radius:14px;background:var(--soft);padding:12px;display:flex;flex-direction:column;gap:2px}
+.ind b{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}.ind b small{font-size:12px;font-weight:600;color:var(--sec);margin-left:4px}
+.ind span{font-size:12px;color:var(--sec);line-height:1.3}
+.enlace{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--acc);font-weight:700;text-decoration:none;font-size:14px}
+.frente{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.frente span{flex:1;font-size:14px;font-weight:600}.frente small{display:block;color:var(--sec);font-weight:500;font-size:12px}
+.mini{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:12px;font-weight:700;padding:0 10px;color:var(--acc)}
+.bases{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.base{border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:6px;display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;min-height:92px}
+.base i{display:block;height:48px;border-radius:9px}
+.base[aria-checked=true]{border-color:var(--acc);color:var(--acc)}
+.leyenda{display:flex;flex-direction:column;gap:10px}
+.leyenda div{display:flex;align-items:center;gap:12px;font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;padding:0 12px}.seg button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+#carga{position:fixed;inset:0;z-index:3000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+#carga .logo{box-shadow:none;padding:0}
+#carga .t{width:min(240px,70vw);height:6px;border-radius:3px;background:var(--soft);overflow:hidden}#carga .t i{display:block;height:100%;width:0;background:var(--franja);background-size:240px 100%;transition:width .15s}
+#carga p{margin:0;font-size:13px;color:var(--sec);min-height:20px}
+#guia{position:fixed;inset:0;z-index:2500;background:rgba(23,33,43,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+#guia .tj{background:var(--bg);border-radius:24px;padding:26px 22px 22px;position:relative;overflow:hidden;width:min(420px,100%);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+#guia .ico{width:52px;height:52px;border-radius:14px;background:var(--acc-bg);color:var(--acc);display:grid;place-items:center}
+#guia h2{margin:0;font-size:20px;font-weight:800}#guia p{margin:0;color:var(--sec);font-size:14px}
+#guia .pts{display:flex;gap:6px}#guia .pts i{width:8px;height:8px;border-radius:4px;background:var(--line)}#guia .pts i.on{width:22px;background:var(--acc)}
+#guia .acc{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+#guia .tj::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--franja)}
+#guia .sig{min-height:48px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-on);font-weight:700;padding:0 22px}
+@media(min-width:900px){.hoja{left:16px;right:auto;bottom:16px;top:calc(76px + env(safe-area-inset-top,0px));width:400px;height:auto!important;border-radius:24px;padding-bottom:84px}.hoja[data-estado=cerrada]{display:none}.asa{display:none}.cab{padding-top:18px}nav.barra{left:16px;right:auto;bottom:16px;width:400px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.leaflet-bottom{bottom:0}.flotantes{bottom:24px}}
+/* ---------- Movimiento ---------- */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes baja{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes desdeAbajo{from{transform:translateY(100%)}to{transform:none}}
+@keyframes desdeDerecha{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes crece{from{transform:scaleX(0)}to{transform:none}}
+@keyframes revela{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ping{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(3.2)}}
+@keyframes tarjeta{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.entra>*{animation:sube .4s var(--ease-out) both;animation-delay:calc(var(--i,0) * 45ms)}
+.entra .kpi{animation:pop .42s var(--ease-out) both;animation-delay:calc(var(--k,0) * 60ms + 60ms)}
+.entra .barra-est{animation:revela .8s var(--ease-out) .25s both}
+.entra .rep div i{transform-origin:left;animation:crece .75s var(--ease-out) both;animation-delay:calc(var(--r,0) * 50ms + 250ms)}
+.entra .avance .t i{transform-origin:left;animation:crece .9s var(--ease-out) .2s both}
+.entra .ind{animation:pop .4s var(--ease-out) both;animation-delay:calc(var(--k,0) * 50ms + 200ms)}
+.cab h2{animation:fade .25s ease both}
+.pin,.grupo{animation:pop .22s var(--ease-out) both}
+.ping{width:24px;height:24px;border-radius:50%;border:3px solid #672c7b;box-shadow:0 0 0 2px #fff;animation:ping 1.1s var(--ease-out) 2 both;pointer-events:none}
+.hoja{transition:height .42s var(--ease-drawer)}
+.kpi,.redondo,.rapido,.mini,.base,.estado button,#guia .sig,.res button{transition:transform .14s var(--ease-out),background-color .2s ease,color .2s ease,border-color .2s ease}
+.kpi:active,.redondo:active,.rapido:active,.mini:active,.base:active,.estado button:active,#guia .sig:active{transform:scale(.96)}
+nav.barra svg{transition:background-color .2s ease,transform .14s var(--ease-out)}
+nav.barra button:active svg{transform:scale(.9)}
+.sw::after{transition:transform .22s var(--ease-out)}.sw::before{transition:background-color .22s ease}
+.grupo-capas>button svg{transition:transform .22s var(--ease-out)}
+#guia .pts i{transition:width .3s var(--ease-out),background-color .3s ease}
+.rapido[aria-pressed=true] i{animation:respira 1.6s var(--ease-in-out) infinite}
+@media(hover:hover) and (pointer:fine){.kpi:hover{transform:translateY(-2px)}.res button:hover{background:var(--soft)}.redondo:hover{transform:scale(1.05)}}
+.aviso{opacity:0;transform:translate(-50%,-10px);transition:opacity .22s var(--ease-out),transform .22s var(--ease-out)}
+.aviso.ve{opacity:1;transform:translate(-50%,0)}
+#carga{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+#carga.sale{opacity:0;transform:scale(1.04)}
+#carga .logo{animation:pop .6s var(--ease-out) both}
+#carga .t,#carga p{animation:fade .5s ease .2s both}
+.listo .arriba .logo{animation:baja .55s var(--ease-out) .15s both}
+.listo .arriba .logo::after{transform-origin:left;animation:crece .9s var(--ease-out) .45s both}
+.listo nav.barra{animation:desdeAbajo .5s var(--ease-drawer) .1s both}
+.listo .flotantes>*{animation:desdeDerecha .45s var(--ease-out) both}
+.listo .flotantes>*:nth-child(1){animation-delay:.35s}.listo .flotantes>*:nth-child(2){animation-delay:.42s}
+#guia{animation:fade .3s ease both}
+#guia.sale{opacity:0;transition:opacity .2s ease}
+#guia .tj{animation:tarjeta .5s var(--ease-drawer) both}
+#guia .paso{animation:desdeDerecha .32s var(--ease-out) both}
+#guia .ico.paso{animation:pop .4s var(--ease-out) both}
+/* ---------- Visualizar: en vivo, tarjeta rápida, lista de obras, fotos ---------- */
+.arriba{flex-direction:column;align-items:flex-start;gap:8px}
+.vivo{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:99px;background:var(--bg);box-shadow:var(--shadow);font-size:12px;font-weight:700;color:var(--sec)}
+.vivo i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--sec);flex:none}
+.vivo[data-modo=vivo]{color:var(--ok)}.vivo[data-modo=vivo] i{background:var(--ok-c)}
+.vivo[data-modo=vivo] i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok-c);animation:ping 2s var(--ease-out) infinite}
+.vivo[data-modo=conectando] i{background:var(--warn-c);animation:respira 1.2s var(--ease-in-out) infinite}
+.listo .arriba .vivo{animation:baja .5s var(--ease-out) .3s both}
+#previa{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:1050;background:var(--bg);border-radius:20px;box-shadow:0 12px 40px rgba(29,20,36,.28);display:grid;grid-template-columns:104px minmax(0,1fr);overflow:hidden;transform:translateY(calc(100% + 110px));transition:transform .38s var(--ease-drawer);visibility:hidden}
+#previa.ve{transform:none;visibility:visible}
+#previa .ft{position:relative;min-height:124px;display:grid;place-items:center;color:#fff}
+#previa .ft img,.tobra .ft img,.galeria img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#previa .cuerpo-p{padding:12px 12px 12px 14px;display:flex;flex-direction:column;gap:5px;min-width:0}
+#previa .nom{font-size:16px;font-weight:900;line-height:1.2;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#previa .sub{font-size:12px;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#previa .acc{display:flex;gap:8px;align-items:center;margin-top:2px}
+#previa .ver{flex:1;min-height:40px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-on);font-weight:700;font-size:14px}
+#previa .x{width:40px;height:40px;border-radius:12px;border:0;background:var(--soft);display:grid;place-items:center;flex:none}
+.flotantes{transition:transform .38s var(--ease-drawer)}
+body.con-previa .flotantes{transform:translateY(var(--sube-previa,-180px))}
+.mini-av{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.mini-av span{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.mini-av span i{display:block;height:100%;border-radius:3px}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin-bottom:6px;scrollbar-width:none}
+.filtro{flex:none;min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .14s var(--ease-out)}
+.filtro:active{transform:scale(.96)}
+.filtro i{width:9px;height:9px;border-radius:50%}
+.filtro small{font-weight:600;opacity:.75}
+.filtro[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-on)}
+.lista{display:flex;flex-direction:column;gap:10px}
+.tobra{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:8px;border-radius:16px;border:1px solid var(--line);background:var(--bg);text-align:left;width:100%;transition:transform .14s var(--ease-out),border-color .2s ease}
+.tobra:active{transform:scale(.98)}
+.tobra .ft{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#fff}
+.tobra .tx{display:flex;flex-direction:column;gap:4px;min-width:0;padding:2px 4px 2px 0}
+.tobra b{font-size:14px;font-weight:900;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tobra small{font-size:12px;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tobra .cam{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;font-size:10px;font-weight:700;padding:1px 5px}
+.rota{display:none}
+.galeria{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px 14px;padding:0 20px;scrollbar-width:none}
+.galeria figure{position:relative;flex:none;width:82%;aspect-ratio:4/3;margin:0;border-radius:18px;overflow:hidden;scroll-snap-align:center;display:grid;place-items:center;color:#fff}
+.galeria figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px}
+.sinfoto{border-radius:18px;margin-bottom:14px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-size:13px;font-weight:700}
+.entra .tobra{animation:sube .36s var(--ease-out) both;animation-delay:calc(var(--k,0) * 35ms + 80ms)}
+.entra .galeria figure{animation:desdeDerecha .45s var(--ease-out) both;animation-delay:calc(var(--k,0) * 70ms + 60ms)}
+@media(min-width:900px){#previa{left:432px;right:auto;width:380px;bottom:16px}body.con-previa .flotantes{transform:none}}
+@media(prefers-reduced-motion:reduce){.vivo i::after,.vivo i{animation:none!important}#previa{transition-duration:.01s}.entra .tobra,.entra .galeria figure{animation-name:fade!important}}
+/* ---------- Mejoras de la revisión (2 dic 2026) ---------- */
+.filtros-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.filtros-b select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Roboto,sans-serif;padding:0 10px;width:100%}
+.recientes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.recientes button{min-height:36px;border-radius:99px;border:1.5px solid var(--line);background:var(--soft);font-size:13px;font-weight:600;padding:0 12px}
+.res .est{flex:none;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.est.ok{background:var(--ok-bg);color:var(--ok)}.est.inau{background:var(--inau-bg);color:var(--inau)}.est.warn{background:var(--warn-bg);color:var(--warn)}.est.bad{background:var(--bad-bg);color:var(--bad)}
+.compartir{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;color:var(--acc);font-weight:700;font-size:14px;padding:0;margin-left:18px}
+@media(prefers-reduced-motion:reduce){.entra>*,.entra .kpi,.entra .ind,.pin,.grupo,#guia .tj,#guia .paso,.listo .arriba .logo,.listo .flotantes>*,#carga .logo{animation-name:fade!important}.entra .barra-est,.entra .rep div i,.entra .avance .t i,.listo .arriba .logo::after,.listo nav.barra,.rapido[aria-pressed=true] i{animation:none!important}.ping{display:none}.hoja{transition-duration:.01s}#carga.sale{transform:none}.kpi:active,.redondo:active,.rapido:active,.mini:active,.base:active{transform:none}}
+</style>
+
+</head>
+<body>
+<div id="mapa" role="application" aria-label="Mapa de obras"></div>
+
+<div class="arriba">
+  <div class="logo"><b>OBRAS</b><span><small>Secretaría de Obras y Servicios</small><strong>Visor de Obras</strong></span></div>
+  <div class="vivo" id="vivo" data-modo="conectando" role="status"><i aria-hidden="true"></i><span>Conectando…</span></div>
+</div>
+
+<div class="flotantes">
+  <button class="redondo" id="btnUbic" aria-label="Ir a mi ubicación"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <button class="rapido" id="btnRapido" aria-pressed="false" aria-label="Filtro rápido: ver solo obras en proceso"><i aria-hidden="true"></i>En proceso</button>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+<article id="previa" aria-live="polite" aria-label="Obra seleccionada"></article>
+
+<section class="hoja" id="hoja" data-estado="cerrada" aria-labelledby="hojaTit">
+  <button class="asa" id="asa" aria-label="Arrastra para cambiar el tamaño de la hoja"></button>
+  <div class="cab">
+    <button class="cerrar" id="btnAtras" aria-label="Volver" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="hojaTit">Capas</h2>
+    <button class="cerrar" id="btnCerrar" aria-label="Cerrar hoja"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="cuerpo" id="cuerpo"></div>
+</section>
+
+<nav class="barra" aria-label="Secciones del visor">
+  <button data-vista="capas" aria-pressed="false" aria-label="Capas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Capas</button>
+  <button data-vista="obras" aria-pressed="false" aria-label="Obras en el mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="3" y="13" width="7" height="7" rx="2"/><path d="M13 6h8M13 9h5M13 15h8M13 18h5" stroke-linecap="round"/></svg>Obras</button>
+  <button data-vista="buscar" aria-pressed="false" aria-label="Buscar obras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</button>
+  <button data-vista="mas" aria-pressed="false" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Más</button>
+</nav>
+
+<div id="carga" role="status" aria-live="polite">
+  <div class="logo"><b>OBRAS</b><span><small>Secretaría de Obras y Servicios</small><strong>Visor de Obras</strong></span></div>
+  <div class="t" aria-hidden="true"><i id="cargaBarra"></i></div>
+  <p id="cargaTxt">Preparando el mapa…</p>
+</div>
+
+<div id="guia" role="dialog" aria-modal="true" aria-labelledby="guiaTit" hidden>
+  <div class="tj">
+    <div class="ico" id="guiaIco" aria-hidden="true"></div>
+    <h2 id="guiaTit"></h2>
+    <p id="guiaTxt"></p>
+    <div class="acc">
+      <button class="txt-btn" id="guiaSaltar">Saltar guía</button>
+      <div class="pts" id="guiaPts" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <button class="sig" id="guiaSig">Siguiente</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (n, d = 0) => Number(n).toLocaleString('es-MX', { maximumFractionDigits: d });
+const pesos = (n) => Number(n).toLocaleString('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
+const titulo = (t) => String(t || '').toLowerCase().replace(/(^|[\s(\/-])([a-záéíóúñ])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Del|La|Las|Los|Y|En|Entre|Con)\b/g, (w) => w.toLowerCase()).replace(/^./, (c) => c.toUpperCase());
+const fecha = (f) => { if (!f) return null; const [a, m, d] = f.split('-').map(Number); return new Date(a, m - 1, d).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }); };
+
+const EST = { terminada: ['Terminada', 'ok'], inaugurada: ['Inaugurada', 'inau'], en_proceso: ['En proceso', 'warn'], sin_iniciar: ['Sin iniciar', 'bad'] };
+const GRUPO_EST = { terminada: ['terminada'], inaugurada: ['inaugurada'], en_proceso: ['en_proceso'], sin_iniciar: ['sin_iniciar'] };
+const COLOR_EJE = { 1: '#a68ab3', 2: '#e65ea8', 3: '#4d9db4', 4: '#4ea15b', 5: '#fdac51', 6: '#5abfe9', 7: '#31b6aa' };
+const EJES = { 1: 'Cuidado y bienestar', 2: 'Movilidad sustentable', 3: 'Economía local y empleo', 4: 'Espacio público', 5: 'Mundial', 6: 'Grandes obras', 7: 'Servicios' };
+const DGS = { DGCOP: 'Construcción de Obras Públicas', DGOIV: 'Obras de Infraestructura Vial', DGSUS: 'Servicios Urbanos y Sustentabilidad', DGOT: 'Obras para el Transporte', DGPEST: 'Proyectos Especiales', ILIFE: 'Infraestructura Física Educativa' };
+const BASES = [
+  { id: 'calles', n: 'Calles', u: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', a: '© Esri', c: 'linear-gradient(135deg,#f2efe9 40%,#f9d48a 41% 47%,#f2efe9 48%)' },
+  { id: 'minimal', n: 'Minimalista', u: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', a: '© Esri', mz: 16, c: 'linear-gradient(135deg,#f7f7f7 40%,#dcdcdc 41% 45%,#f7f7f7 46%)' },
+  { id: 'satelital', n: 'Satelital', u: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', a: '© Esri', c: 'linear-gradient(135deg,#3d5a3a,#7a6f52 60%,#4f5d6b)' },
+  { id: 'oscuro', n: 'Oscuro', u: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', a: '© Esri', mz: 16, c: 'linear-gradient(135deg,#1d232b 40%,#3a4552 41% 45%,#1d232b 46%)' },
+  { id: 'topo', n: 'Topográfico', u: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', a: '© Esri', c: 'repeating-radial-gradient(circle at 30% 60%,#e8efd9 0 6px,#cfdcb5 7px 8px)' }
+];
+const ICO = {
+  punto: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="{c}" stroke="#fff" stroke-width="2"/></svg>',
+  linea: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 14 C6 4 11 15 16 4" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round"/></svg>',
+  poligono: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5l7-3 6 5-2 8-9 1z" fill="{c}" fill-opacity=".35" stroke="{c}" stroke-width="2" stroke-linejoin="round"/></svg>'
+};
+const icoGeo = (f, c) => ICO[f].replaceAll('{c}', c);
+const SVG = {
+  ok: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+  err: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>',
+  bus: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+  chev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+};
+const estado = (tipo, tit, txt, boton) => `<div class="estado ${tipo}" role="${tipo === 'error' ? 'alert' : 'status'}"><div class="ico">${tipo === 'error' ? SVG.err : tipo === 'busca' ? SVG.bus : SVG.ok}</div><strong>${esc(tit)}</strong><span>${esc(txt)}</span>${boton ? `<button data-accion="${boton[0]}">${esc(boton[1])}</button>` : ''}</div>`;
+
+let D = { obras: [], programas: {} };
+const S = { vista: null, ficha: null, previa: null, tab: 'capa', abiertos: {}, filtroEst: null, rapido: false, base: 'minimal', simular: 'normal', q: '', cargando: true, errorDatos: false };
+const capasOn = new Set();
+let mapa, cluster, capaBase, frenteCapa;
+const objs = new Map();
+
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const aviso = (t) => { const a = $('#aviso'); a.textContent = t; a.hidden = false; requestAnimationFrame(() => a.classList.add('ve')); clearTimeout(aviso.t); aviso.t = setTimeout(() => { a.classList.remove('ve'); aviso.t = setTimeout(() => { a.hidden = true; }, 230); }, 3500); };
+/* Cifras que cuentan hasta su valor (solo al entrar a una vista). */
+function contar(raiz) {
+  raiz.querySelectorAll('[data-n]').forEach((el) => {
+    const fin = Number(el.dataset.n), dec = Number(el.dataset.dec || 0), suf = el.dataset.suf || '';
+    if (REDUCE || !fin) { el.textContent = num(fin, dec) + suf; return; }
+    const t0 = performance.now(), dur = 750;
+    const paso = (ahora) => { const p = Math.max(0, Math.min(1, (ahora - t0) / dur)), e = 1 - Math.pow(1 - p, 4); el.textContent = num(fin * e, p < 1 ? 0 : dec) + suf; if (p < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+    setTimeout(() => { el.textContent = num(fin, dec) + suf; }, dur + 120);
+  });
+}
+/* Señal en el mapa de la obra elegida. */
+function senal(o, espera) {
+  setTimeout(() => {
+    if (REDUCE) return;
+    const m = L.marker([o.pt[1], o.pt[0]], { icon: L.divIcon({ html: '<div class="ping"></div>', className: '', iconSize: [24, 24] }), interactive: false, keyboard: false }).addTo(mapa);
+    setTimeout(() => mapa.removeLayer(m), 2400);
+  }, espera);
+}
+/* Las líneas y polígonos se dibujan al llegar, una sola vez. */
+function dibujarTrazos() {
+  if (REDUCE) return;
+  let k = 0;
+  for (const o of D.obras) {
+    if (o.g.type === 'Point' || !capasOn.has(o.pr)) continue;
+    const retraso = 250 + ((k++) % 24) * 55;
+    objs.get(o.id).eachLayer((l) => {
+      const p = l._path; if (!p) return;
+      const largo = p.getTotalLength();
+      p.style.strokeDasharray = largo; p.style.strokeDashoffset = largo; p.style.fillOpacity = '0';
+      p.getBoundingClientRect();
+      p.style.transition = `stroke-dashoffset 1.2s cubic-bezier(0.77,0,0.175,1) ${retraso}ms, fill-opacity .6s ease ${retraso + 700}ms`;
+      p.style.strokeDashoffset = '0'; p.style.fillOpacity = '';
+      p.addEventListener('transitionend', function fin(e) { if (e.propertyName !== 'stroke-dashoffset') return; p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; p.style.transition = ''; p.removeEventListener('transitionend', fin); });
+    });
+  }
+}
+
+/* ---------- Datos en vivo ---------- */
+const API_VIVO = /^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname) ? '/obras-api/obras' : 'https://srv1574556.hstgr.cloud/obras-api/obras';
+const nomEje = (e) => (e ? `Eje ${e} · ${EJES[e]}` : 'Otras obras');
+const horaCorta = (d) => d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+function estadoVivo() {
+  const s = D.sinc; if (!s || isNaN(s)) { ponerVivo('vivo', `En vivo · ${horaCorta(new Date())}`); return; }
+  const min = (Date.now() - s) / 60000;
+  if (min <= 30) ponerVivo('vivo', `En vivo · sincronizado ${horaCorta(s)}`);
+  else ponerVivo('muestra', `Datos del ${s.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}, ${horaCorta(s)}`);
+}
+function ponerVivo(modo, texto) { const v = $('#vivo'); v.dataset.modo = modo; v.querySelector('span').textContent = texto; }
+function adaptar(api) {
+  const programas = {};
+  for (const p of api.programas || []) programas[p.id] = { n: p.nombre, c: p.color, f: p.forma || 'punto' };
+  const obras = [], pueblos = new Map();
+  for (const f of api.features || []) {
+    const p = f.properties || {};
+    if (!f.geometry || !p.punto) continue;
+    const info = {};
+    for (const i of p.info || []) if (i.valor != null && !(i.indicador in info)) info[i.indicador] = [i.valor, i.unidad];
+    const o = { id: p.id, n: String(p.nombre || '').trim(), pr: p.programa, e: p.etapa, av: p.avance, a: p.anio, dg: p.dg, eje: parseInt(p.eje, 10) || 0,
+      alc: (p.alcaldias || []).join(', '), col: p.colonia, cal: p.ubicacion, pt: p.punto, fi: p.fechaInauguracion || null, km: p.longitudKm,
+      info, ind: (p.alcances || []).filter((a) => a.cantidad != null).slice(0, 6).map((a) => [a.concepto, a.accion, a.cantidad, a.unidad]), g: f.geometry, fo: (p.fotos || []).slice(0, 6) };
+    if (p.pueblo) {
+      const k = p.pueblo.id;
+      if (!pueblos.has(k)) { pueblos.set(k, { ...o, id: k, n: String(p.pueblo.nombre || '').trim(), col: null, g: { type: 'MultiPolygon', coordinates: [] }, fr: [] }); obras.push(pueblos.get(k)); }
+      const pb = pueblos.get(k);
+      pb.g.coordinates.push(...(f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates));
+      pb.fr.push({ n: o.n, ha: p.pueblo.hectareas, pt: p.punto, g: f.geometry });
+      continue;
+    }
+    obras.push(o);
+  }
+  const porNombre = new Map();
+  for (const [k, v] of Object.entries(programas)) { const n = v.n.trim().toLowerCase(); if (!porNombre.has(n)) porNombre.set(n, k); }
+  for (const o of obras) { const v = programas[o.pr]; if (v) o.pr = porNombre.get(v.n.trim().toLowerCase()); }
+  for (const k of Object.keys(programas)) if (!obras.some((o) => o.pr === k)) delete programas[k];
+  return { obras, programas, vivo: true, sinc: api.sincronizado ? new Date(api.sincronizado) : null };
+}
+/* Copia en el teléfono (IndexedDB): la app abre al instante con lo último que bajó y se actualiza por detrás. */
+function baseLocal() { return new Promise((ok, mal) => { try { const r = indexedDB.open('visorObras', 1); r.onupgradeneeded = () => r.result.createObjectStore('datos'); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); } catch (e) { mal(e); } }); }
+async function leerCopia() { try { const db = await baseLocal(); return await new Promise((ok) => { const q = db.transaction('datos').objectStore('datos').get('obras'); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); } catch (e) { return null; } }
+async function guardarCopia(texto) { try { const db = await baseLocal(); db.transaction('datos', 'readwrite').objectStore('datos').put(texto, 'obras'); } catch (e) { /* sin copia: la app funciona igual */ } }
+async function traerVivo(progreso) {
+  try {
+    const r = await fetch(API_VIVO, { cache: 'no-cache', signal: AbortSignal.timeout(180000) });
+    if (!r.ok) return null;
+    let texto;
+    if (progreso && r.body) {
+      const lector = r.body.getReader(), partes = []; let n = 0;
+      for (;;) { const { done, value } = await lector.read(); if (done) break; partes.push(value); n += value.length; progreso(n); }
+      texto = new TextDecoder().decode(await new Blob(partes).arrayBuffer());
+    } else texto = await r.text();
+    const datos = adaptar(JSON.parse(texto));
+    if (datos.obras.length) guardarCopia(texto);
+    return datos;
+  } catch (e) { return null; }
+}
+function cambiarDatos(nuevo) {
+  const antes = new Map(D.obras.map((o) => [o.id, `${o.e}|${o.av}`]));
+  const cambios = D.obras.length ? nuevo.obras.filter((o) => antes.get(o.id) !== `${o.e}|${o.av}`).length : 0;
+  cluster.clearLayers();
+  for (const c of objs.values()) if (mapa.hasLayer(c)) mapa.removeLayer(c);
+  objs.clear();
+  const todas = capasOn.size === Object.keys(D.programas).length;
+  D = nuevo;
+  if (todas) Object.keys(D.programas).forEach((i) => capasOn.add(i));
+  for (const i of [...capasOn]) if (!D.programas[i]) capasOn.delete(i);
+  construir(); pintar();
+  if (S.ficha) S.ficha = D.obras.find((o) => o.id === S.ficha.id) || null;
+  if (S.vista && !(S.vista === 'ficha' && !S.ficha)) render(); else if (S.vista === 'ficha') cerrarHoja();
+  return cambios;
+}
+async function ciclarVivo(primera) {
+  if (primera) ponerVivo('conectando', 'Conectando…');
+  const nuevo = await traerVivo();
+  if (nuevo && nuevo.obras.length) {
+    const n = cambiarDatos(nuevo);
+    estadoVivo();
+    if (!primera && n) aviso(`Se actualizaron ${n} ${n === 1 ? 'obra' : 'obras'}.`);
+    clearTimeout(ciclarVivo.t); ciclarVivo.t = setTimeout(() => ciclarVivo(false), 60000);
+  } else {
+    ponerVivo('muestra', 'Sin conexión · reintentando');
+    clearTimeout(ciclarVivo.t); ciclarVivo.t = setTimeout(() => ciclarVivo(false), 60000);
+  }
+}
+
+/* ---------- Tarjeta rápida ---------- */
+const fotoDe = (o, cls = '') => {
+  const icono = icoGeo(progOf(o).f, '#ffffff').replace(/width="1\d"/, 'width="30"').replace(/height="1\d"/, 'height="30"');
+  return `<div class="ft ${cls}" style="background:${colorObra(o)}">${icono}${o.fo && o.fo.length ? `<img src="${esc(o.fo[0])}" alt="" loading="lazy" onerror="this.classList.add('rota')">` : ''}</div>`;
+};
+const avanceMini = (o) => { const cl = (EST[o.e] || [])[1]; const col = { ok: 'var(--ok-c)', inau: 'var(--inau-c)', warn: 'var(--warn-c)', bad: 'var(--bad-c)' }[cl] || 'var(--sec)'; return o.av == null ? '<div class="mini-av" style="color:var(--sec);font-weight:600">Sin avance registrado</div>' : `<div class="mini-av"><span><i style="width:${o.av}%;background:${col}"></i></span>${num(o.av, 0)}%</div>`; };
+function mostrarPrevia(o) {
+  S.sel = o;
+  const [et, cl] = EST[o.e] || [o.e, ''];
+  $('#previa').innerHTML = `${fotoDe(o)}<div class="cuerpo-p"><div class="chips"><span class="chip ${cl}">${et}</span></div><div class="nom">${esc(titulo(o.n))}</div><div class="sub">${esc(progOf(o).n)} · ${esc(o.alc)}</div>${avanceMini(o)}<div class="acc"><button class="ver" data-ficha="${esc(o.id)}">Ver ficha</button><button class="x" aria-label="Cerrar tarjeta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>`;
+  $('#previa').classList.add('ve'); document.body.classList.add('con-previa');
+  document.body.style.setProperty('--sube-previa', `-${$('#previa').offsetHeight + 12}px`);
+}
+function ocultarPrevia() { $('#previa').classList.remove('ve'); document.body.classList.remove('con-previa'); S.sel = null; }
+function tocarObra(o) {
+  senal(o, 0);
+  if (S.vista === 'ficha') { abrirFicha(o.id, false); return; }
+  if ($('#hoja').dataset.estado !== 'cerrada') cerrarHoja();
+  mostrarPrevia(o);
+}
+
+/* ---------- Obras en esta zona del mapa ---------- */
+function vObras() {
+  const b = mapa.getBounds(), c = mapa.getCenter();
+  const base = D.obras.filter((o) => capasOn.has(o.pr) && (!S.rapido || o.e === 'en_proceso') && b.contains([o.pt[1], o.pt[0]]));
+  const cuenta = (e) => base.filter((o) => o.e === e).length;
+  const lista = base.filter((o) => !S.filtroEst || GRUPO_EST[S.filtroEst].includes(o.e))
+    .map((o) => [o, (o.pt[1] - c.lat) ** 2 + (o.pt[0] - c.lng) ** 2]).sort((x, y) => x[1] - y[1]).slice(0, 40).map((x) => x[0]);
+  const chips = [[null, 'Todas', base.length, 'var(--acc)'], ['terminada', 'Terminadas', cuenta('terminada'), 'var(--ok-c)'], ['inaugurada', 'Inauguradas', cuenta('inaugurada'), 'var(--inau-c)'], ['en_proceso', 'En proceso', cuenta('en_proceso'), 'var(--warn-c)'], ['sin_iniciar', 'Sin iniciar', cuenta('sin_iniciar'), 'var(--bad-c)']];
+  return `<div class="filtros" role="group" aria-label="Filtrar por estatus">${chips.map(([g, tx, n, col]) => `<button class="filtro" aria-pressed="${S.filtroEst === g}" data-filtro="${g ?? ''}"><i style="background:${col}"></i>${tx} <small>${num(n)}</small></button>`).join('')}</div>
+  <p class="contador" style="margin:0 0 10px">${lista.length ? `Las ${lista.length === 40 ? '40 más cercanas al centro del mapa' : `${lista.length} ${lista.length === 1 ? 'obra' : 'obras'} de esta zona`}. Mueve el mapa y la lista cambia.` : ''}</p>
+  ${lista.length ? `<div class="lista">${lista.map((o, k) => { const [et, cl] = EST[o.e] || [o.e, '']; return `<button class="tobra" style="--k:${Math.min(k, 10)}" data-obra="${esc(o.id)}">${fotoDe(o).replace('</div>', `${o.fo && o.fo.length > 1 ? `<span class="cam">${o.fo.length} fotos</span>` : ''}</div>`)}<span class="tx"><b>${esc(titulo(o.n))}</b><small>${esc(progOf(o).n)}</small><span class="chips"><span class="chip ${cl}">${et}</span></span>${avanceMini(o)}</span></button>`; }).join('')}</div>`
+    : estado('busca', 'No hay obras en esta zona', 'Aleja o mueve el mapa, o enciende más capas.')}`;
+}
+
+const hashDe = (id) => String(id).trim().replace(/[^A-Za-z0-9-]+/g, '-');
+function abrirDesdeEnlace() {
+  const m = location.hash.match(/^#obra-(.+)$/); if (!m) return;
+  const o = D.obras.find((x) => hashDe(x.id) === m[1]);
+  if (o) abrirFicha(o.id, true); else aviso('Esa obra ya no está en el visor.');
+}
+window.addEventListener('hashchange', () => { if (!S.ficha || `#obra-${hashDe(S.ficha.id)}` !== location.hash) abrirDesdeEnlace(); });
+function recientes() { try { return JSON.parse(localStorage.getItem('visorObrasRecientes') || '[]'); } catch (e) { return []; } }
+function guardarReciente(q) { try { localStorage.setItem('visorObrasRecientes', JSON.stringify([q, ...recientes().filter((x) => x !== q)].slice(0, 5))); } catch (e) {} }
+const visible = (o) => capasOn.has(o.pr) && (!S.filtroEst || GRUPO_EST[S.filtroEst].includes(o.e)) && (!S.rapido || o.e === 'en_proceso');
+const progOf = (o) => D.programas[o.pr] || { n: o.pr, c: '#672c7b', f: 'punto' };
+const colorObra = (o) => COLOR_EJE[o.eje] || '#6b7280';
+const colorProg = (pid) => { const o = D.obras.find((x) => x.pr === pid); return o ? colorObra(o) : '#6b7280'; };
+
+function iniciarMapa() {
+  mapa = L.map('mapa', { zoomControl: false, attributionControl: true, minZoom: 9, maxZoom: 19 }).setView([19.39, -99.13], 11);
+  cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50, iconCreateFunction: (c) => { const n = c.getChildCount(); const s = n < 10 ? 40 : 48; return L.divIcon({ html: `<div class="grupo" style="width:${s}px;height:${s}px" aria-label="${n} obras">${n}</div>`, className: '', iconSize: [s, s] }); } });
+  mapa.addLayer(cluster);
+  ponerBase(S.base);
+  mapa.on('click', () => { ocultarPrevia(); if (S.vista === 'ficha') cerrarHoja(); });
+  mapa.on('moveend', () => { if (S.vista === 'obras') { clearTimeout(vObras.t); vObras.t = setTimeout(() => render(), 150); } });
+}
+function ponerBase(id) {
+  const b = BASES.find((x) => x.id === id);
+  if (capaBase) mapa.removeLayer(capaBase);
+  let fallas = 0;
+  capaBase = L.tileLayer(b.u, { attribution: b.a, maxZoom: 19, maxNativeZoom: b.mz || 19 });
+  capaBase.on('tileerror', () => { fallas++; if (fallas === 4) aviso(`No se pudo cargar el mapa base «${b.n}». Las obras siguen visibles.`); });
+  capaBase.addTo(mapa);
+  S.base = id;
+}
+function construir() {
+  for (const o of D.obras) {
+    const p = { ...progOf(o), c: colorObra(o) };
+    let capa;
+    if (o.g.type === 'Point') {
+      capa = L.marker([o.g.coordinates[1], o.g.coordinates[0]], { icon: L.divIcon({ html: `<div class="pin" style="width:22px;height:22px;background:${p.c}"></div>`, className: '', iconSize: [22, 22] }), keyboard: true, title: titulo(o.n) });
+    } else {
+      const linea = /Line/.test(o.g.type);
+      capa = L.geoJSON(o.g, { style: { color: p.c, weight: linea ? 5 : 2.5, opacity: .95, fillColor: p.c, fillOpacity: .28, lineCap: 'round' } });
+    }
+    capa.on('click', (ev) => { L.DomEvent.stopPropagation(ev); tocarObra(o); });
+    objs.set(o.id, capa);
+  }
+}
+function pintar() {
+  cluster.clearLayers();
+  for (const o of D.obras) {
+    const c = objs.get(o.id);
+    const ver = visible(o);
+    if (o.g.type === 'Point') { if (ver) cluster.addLayer(c); }
+    else if (ver) { if (!mapa.hasLayer(c)) c.addTo(mapa); } else if (mapa.hasLayer(c)) mapa.removeLayer(c);
+  }
+  $('#btnRapido').setAttribute('aria-pressed', String(S.rapido));
+}
+
+/* ---------- Hoja inferior ---------- */
+const ALTOS = { cerrada: 0, media: 0.55, completa: 0.9 };
+function altoHoja(est) {
+  const h = $('#hoja');
+  h.dataset.estado = est;
+  h.style.setProperty('--alto', est === 'cerrada' ? '0px' : `${Math.round(window.innerHeight * ALTOS[est])}px`);
+}
+function abrirVista(v) {
+  if (S.vista === v && $('#hoja').dataset.estado !== 'cerrada') { cerrarHoja(); return; }
+  S.vista = v; S.ficha = null; ocultarPrevia();
+  document.querySelectorAll('nav.barra button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === v)));
+  render(true);
+  if ($('#hoja').dataset.estado === 'cerrada') altoHoja(v === 'buscar' ? 'completa' : 'media');
+  if (v === 'buscar') setTimeout(() => $('#q')?.focus(), 300);
+}
+function cerrarHoja() {
+  if (S.ficha) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  altoHoja('cerrada'); S.vista = null; S.ficha = null;
+  document.querySelectorAll('nav.barra button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  if (frenteCapa) { mapa.removeLayer(frenteCapa); frenteCapa = null; }
+}
+function render(animar) {
+  const t = { capas: 'Capas', obras: 'Obras en el mapa', buscar: 'Buscar', mas: 'Más', ficha: 'Ficha de la obra' }[S.vista] || '';
+  $('#hojaTit').textContent = t;
+  $('#btnAtras').hidden = S.vista !== 'ficha' || !S.previa;
+  const c = $('#cuerpo');
+  if (S.simular === 'cargando' || S.cargando) { c.innerHTML = esqueleto(); return; }
+  if (S.simular === 'error' || S.errorDatos) { c.innerHTML = estado('error', 'No se pudieron cargar las obras', 'Revisa tu conexión e inténtalo de nuevo.', ['reintentar', 'Reintentar']); return; }
+  c.innerHTML = ({ capas: vCapas, obras: vObras, buscar: vBuscar, mas: vMas, ficha: vFicha }[S.vista] || (() => ''))();
+  c.classList.remove('entra');
+  if (animar) { const h2 = $('#hojaTit'); h2.style.animation = 'none'; h2.offsetWidth; h2.style.animation = ''; [...c.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 12))); c.offsetWidth; c.classList.add('entra'); contar(c); }
+  else c.querySelectorAll('[data-n]').forEach((el) => { el.textContent = num(Number(el.dataset.n), Number(el.dataset.dec || 0)) + (el.dataset.suf || ''); });
+  if (S.vista === 'buscar') {
+    const q = $('#q'); q.value = S.q; q.addEventListener('input', () => { S.q = q.value; $('#resultados').innerHTML = resultados(); });
+    $('#fAlc').addEventListener('change', (e) => { S.fAlc = e.target.value; $('#resultados').innerHTML = resultados(); });
+    $('#fDg').addEventListener('change', (e) => { S.fDg = e.target.value; $('#resultados').innerHTML = resultados(); });
+  }
+  if (S.vista === 'capas') { const qc = $('#qc'); qc.value = S.qc || ''; qc.addEventListener('input', () => { S.qc = qc.value; render(); const n = $('#qc'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }); }
+}
+const esqueleto = () => `<div role="status" aria-label="Cargando"><div class="esq" style="height:44px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><div class="esq" style="height:104px"></div><div class="esq" style="height:104px"></div><div class="esq" style="height:104px"></div><div class="esq" style="height:104px"></div></div><div class="esq" style="height:56px;margin-top:14px"></div><div class="esq" style="height:56px;margin-top:10px"></div></div>`;
+
+/* Capas */
+function vCapas() {
+  const todasIds = Object.keys(D.programas);
+  const qc = norm(S.qc || '');
+  const ids = todasIds.filter((i) => !qc || norm(D.programas[i].n).includes(qc));
+  const conteo = (pid) => D.obras.filter((o) => o.pr === pid).length;
+  let grupos;
+  if (S.tab === 'capa') {
+    const n = { punto: 'Puntos', linea: 'Líneas', poligono: 'Polígonos' };
+    grupos = ['punto', 'linea', 'poligono'].map((f) => [n[f], ids.filter((i) => D.programas[i].f === f)]);
+  } else if (S.tab === 'area') {
+    grupos = [...new Set(D.obras.map((o) => o.dg || 'Sin área'))].sort().map((dg) => [DGS[dg] ? `${dg} · ${DGS[dg]}` : dg, ids.filter((i) => D.obras.some((o) => o.pr === i && (o.dg || 'Sin área') === dg))]);
+  } else {
+    grupos = [...Object.keys(EJES), '0'].map((e) => [`<i class="punto" style="background:${COLOR_EJE[e] || '#6b7280'}"></i>${nomEje(Number(e))}`, ids.filter((i) => D.obras.some((o) => o.pr === i && String(o.eje) === e))]);
+  }
+  grupos = grupos.filter((g) => g[1].length);
+  const todas = todasIds.every((i) => capasOn.has(i));
+  return `<label class="buscar" for="qc" style="margin-bottom:10px">${SVG.bus.replace('26', '20').replace('26', '20')}<span class="sr">Buscar capa</span><input id="qc" type="search" placeholder="Buscar capa" autocomplete="off"></label><div class="fila" style="justify-content:space-between"><span class="contador"><b>${capasOn.size}</b> de ${todasIds.length} capas activas</span><button class="txt-btn" data-accion="${todas ? 'apagar' : 'encender'}">${todas ? 'Apagar todas' : 'Encender todas'}</button></div>
+  <div class="pestanas" role="tablist" aria-label="Agrupar capas" style="margin-top:6px">${[['capa', 'Por capa'], ['area', 'Por área'], ['eje', 'Por eje']].map(([k, t]) => `<button role="tab" aria-selected="${S.tab === k}" data-tab="${k}">${t}</button>`).join('')}</div>
+  ${grupos.map(([n, lista], gi) => { const k = S.tab + gi; const ab = S.abiertos[k] !== false; const on = lista.filter((i) => capasOn.has(i)).length;
+    return `<div class="grupo-capas"><button aria-expanded="${ab}" data-grupo="${k}">${SVG.chev}<span style="display:flex;align-items:center;gap:8px">${S.tab === 'eje' ? n : esc(n)}</span><small>${on}/${lista.length}</small></button>${ab ? lista.map((i) => { const p = D.programas[i];
+      return `<div class="capa"><span class="geo">${icoGeo(p.f, colorProg(i))}</span><span class="nom">${esc(p.n)}<small>${conteo(i)} ${conteo(i) === 1 ? 'obra' : 'obras'}</small></span><button class="sw" role="switch" aria-checked="${capasOn.has(i)}" aria-label="${esc(p.n)}" data-capa="${i}"></button></div>`; }).join('') : ''}</div>`; }).join('')}${grupos.length ? '' : estado('busca', 'Sin capas', `Ninguna capa se llama «${S.qc}».`)}`;
+}
+/* Buscar */
+function vBuscar() {
+  const alcs = [...new Set(D.obras.flatMap((o) => (o.alc || '').split(', ').filter(Boolean)))].sort((a, b) => a.localeCompare(b, 'es'));
+  const dgs = [...new Set(D.obras.map((o) => o.dg).filter(Boolean))].sort();
+  const chips = [[null, 'Todas'], ['terminada', 'Terminadas'], ['inaugurada', 'Inauguradas'], ['en_proceso', 'En proceso'], ['sin_iniciar', 'Sin iniciar']];
+  return `<label class="buscar" for="q">${SVG.bus.replace('26', '20').replace('26', '20')}<span class="sr">Buscar obra, programa o colonia</span><input id="q" type="search" placeholder="Obra, programa o colonia" autocomplete="off"></label>
+  <div class="filtros-b"><label><span class="sr">Alcaldía</span><select id="fAlc"><option value="">Todas las alcaldías</option>${alcs.map((a) => `<option ${S.fAlc === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label><label><span class="sr">Dirección General</span><select id="fDg"><option value="">Todas las DG</option>${dgs.map((g) => `<option ${S.fDg === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></label></div>
+  <div class="filtros" role="group" aria-label="Estatus" style="margin-top:10px">${chips.map(([g, tx]) => `<button class="filtro" aria-pressed="${S.filtroEst === g}" data-filtro="${g ?? ''}">${tx}</button>`).join('')}</div>
+  <div class="res" id="resultados" aria-live="polite">${resultados()}</div>`;
+}
+const norm = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function resultados() {
+  const q = norm(S.q.trim());
+  const rec = recientes();
+  if (!q && !S.fAlc && !S.fDg) return estado('busca', 'Busca una obra', 'Escribe el nombre, el programa o la colonia, o elige alcaldía o DG.') + (rec.length ? `<h3 class="etq">Búsquedas recientes</h3><div class="recientes">${rec.map((x) => `<button data-reciente="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : '');
+  const r = D.obras.filter((o) => (!q || norm(`${o.n} ${progOf(o).n} ${o.col} ${o.alc} ${o.dg}`).includes(q)) && (!S.fAlc || (o.alc || '').includes(S.fAlc)) && (!S.fDg || o.dg === S.fDg) && (!S.filtroEst || GRUPO_EST[S.filtroEst].includes(o.e))).slice(0, 40);
+  if (!r.length) return estado('busca', 'Sin resultados', `No hay obras que coincidan con «${S.q.trim()}».`);
+  const marca = (t) => { const s = titulo(t); const i = norm(s).indexOf(q); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length)); };
+  return `<p class="contador" style="margin:6px 0 0">${r.length === 40 ? 'Primeros 40 resultados' : `${r.length} ${r.length === 1 ? 'resultado' : 'resultados'}`}</p>` + r.map((o) => { const [et, cl] = EST[o.e] || [o.e, '']; return `<button data-obra="${esc(o.id)}"><i class="punto" style="background:${colorObra(o)}"></i><span><b>${marca(o.n)}</b><small>${esc(o.alc || 'Sin alcaldía')} · ${esc(progOf(o).n)}</small></span><em class="est ${cl}" style="font-style:normal">${et}</em></button>`; }).join('');
+}
+/* Más */
+function vMas() {
+  const act = Object.keys(D.programas).filter((i) => capasOn.has(i));
+  return `<h3 class="etq" style="margin-top:4px">Mapa base</h3>
+  <div class="bases" role="radiogroup" aria-label="Mapa base">${BASES.map((b) => `<button class="base" role="radio" aria-checked="${S.base === b.id}" data-base="${b.id}"><i style="background:${b.c}"></i>${b.n}</button>`).join('')}</div>
+  <h3 class="etq">Leyenda</h3>
+  <div class="leyenda"><div>${icoGeo('punto', '#672c7b')}Punto: obra en un sitio (escuela, mercado, cancha)</div><div>${icoGeo('linea', '#672c7b')}Línea: obra a lo largo de una calle</div><div>${icoGeo('poligono', '#672c7b')}Polígono: obra en un área (colonia, parque)</div><div><span class="grupo" style="width:26px;height:26px;font-size:11px;border-width:2px">5</span>Grupo de obras cercanas: acerca el mapa</div></div>
+  <h3 class="etq">Color por eje</h3>
+  <div class="leyenda">${Object.keys(EJES).map((e) => `<div><i class="punto" style="width:16px;height:16px;background:${COLOR_EJE[e]}"></i>Eje ${e} · ${EJES[e]}</div>`).join('')}</div>
+  <h3 class="etq">Estatus</h3>
+  <div class="leyenda">${[['Terminada', 'var(--ok-c)'], ['Inaugurada', 'var(--inau-c)'], ['En proceso', 'var(--warn-c)'], ['Sin iniciar', 'var(--bad-c)']].map(([t, col]) => `<div><i class="punto" style="width:16px;height:16px;background:${col}"></i>${t}</div>`).join('')}</div>
+  <h3 class="etq">Capas activas (${act.length})</h3>
+  ${act.length ? `<div class="leyenda">${act.map((i) => `<div>${icoGeo(D.programas[i].f, colorProg(i))}${esc(D.programas[i].n)}</div>`).join('')}</div>` : estado('', 'Ninguna capa activa', 'Enciende capas desde la pestaña Capas.')}
+  <h3 class="etq">Datos</h3>
+  <p class="contador" style="margin:0 0 10px">${num(D.obras.length)} obras de SICOPS y SIG SOBSE. Se actualizan solas cada minuto.</p>
+  <div class="seg"><button data-accion="actualizar">Actualizar ahora</button><button data-accion="guia">Ver guía otra vez</button></div>`;
+}
+/* Ficha */
+function abrirFicha(id, volar) {
+  const o = D.obras.find((x) => x.id === id); if (!o) return;
+  if (S.vista && S.vista !== 'ficha') S.previa = S.vista;
+  S.vista = 'ficha'; S.ficha = o; ocultarPrevia();
+  try { history.replaceState(null, '', `#obra-${hashDe(o.id)}`); } catch (e) {}
+  document.querySelectorAll('nav.barra button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === S.previa)));
+  if (volar) {
+    const c = objs.get(id);
+    if (o.g.type === 'Point') mapa.flyTo([o.g.coordinates[1], o.g.coordinates[0]], 17, { duration: .8 });
+    else mapa.flyToBounds(c.getBounds(), { padding: [40, 40], maxZoom: 16, duration: .8 });
+  }
+  senal(o, volar ? 850 : 0);
+  render(true);
+  if ($('#hoja').dataset.estado === 'cerrada') altoHoja('media');
+  $('#cuerpo').scrollTop = 0;
+}
+function vFicha() {
+  const o = S.ficha, p = progOf(o), [et, cl] = EST[o.e] || [o.e, ''];
+  const av = o.av == null ? null : Math.round(o.av * 100) / 100;
+  const colAv = { ok: 'var(--ok-c)', inau: 'var(--inau-c)', warn: 'var(--warn-c)', bad: 'var(--bad-c)' }[cl];
+  const [lng, lat] = o.pt;
+  const monto = o.info['MONTO DE INVERSION'];
+  const inds = Object.entries(o.info).filter(([k]) => k !== 'MONTO DE INVERSION').map(([k, [v, u]]) => [titulo(k), v, u]).concat(o.ind.map(([c, a, v, u]) => [titulo(`${c}${a ? ' · ' + a : ''}`), v, u])).slice(0, 8);
+  const unidad = (u) => ({ 'PESOS (CON IVA)': 'MXN', 'NUCLEO (S)': 'núcleos', 'ESCUELA (S)': 'escuelas', 'AULA (S)': 'aulas', 'LUMINARIA (S)': 'luminarias', 'BURLADERO (S)': 'burladeros' }[u] ?? String(u ?? '').toLowerCase());
+  const fr = o.fr || [];
+  const fotos = (o.fo || []).length ? `<div class="galeria" aria-label="Fotos de la obra">${o.fo.map((u, k) => `<figure style="--k:${k};background:${colorObra(o)}">${icoGeo(p.f, '#ffffff')}<img src="${esc(u)}" alt="Foto ${k + 1} de ${esc(titulo(o.n))}" loading="lazy" onerror="this.classList.add('rota')"><figcaption>${k + 1} / ${o.fo.length}</figcaption></figure>`).join('')}</div>` : `<div class="sinfoto" style="background:${colorObra(o)}">${icoGeo(p.f, '#ffffff').replace(/width="1\d"/, 'width="40"').replace(/height="1\d"/, 'height="40"')}Sin fotos registradas</div>`;
+  return `${fotos}<div class="chips"><span class="chip ${cl}">${et}</span><span class="chip eje" style="background:${colorObra(o)}">${nomEje(o.eje)}</span><span class="chip">${esc(o.dg)}</span></div>
+  <h3 class="ficha-tit">${esc(titulo(o.n))}</h3>
+  <div style="font-size:13px;color:var(--sec)">${esc(p.n)}</div>
+  ${av == null ? '' : `<div class="avance"><div class="fila"><span>Avance físico</span><b ${av == null ? '' : `data-n="${av}" data-dec="2" data-suf="%"`}>${av == null ? 'Sin dato' : av + '%'}</b></div><div class="t" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${av ?? 0}"><i style="width:${av ?? 0}%;background:${colAv}"></i></div></div>`}
+  <h4 class="etq">Información general</h4>
+  <dl class="datos"><dt>Programa</dt><dd>${esc(p.n)}</dd><dt>Área responsable</dt><dd>${esc(o.dg)}${DGS[o.dg] ? ' · ' + esc(DGS[o.dg]) : ''}</dd>${o.a ? `<dt>Año</dt><dd>${o.a}</dd>` : ''}<dt>Estatus</dt><dd>${et}</dd>${o.fi ? `<dt>Inauguración</dt><dd>${fecha(o.fi)}</dd>` : ''}${o.km ? `<dt>Longitud</dt><dd>${num(o.km, 2)} km</dd>` : ''}</dl>
+  <h4 class="etq">Ubicación</h4>
+  <dl class="datos">${o.alc ? `<dt>Alcaldía</dt><dd>${esc(o.alc)}</dd>` : ''}${o.col ? `<dt>Colonia</dt><dd>${esc(titulo(o.col))}</dd>` : ''}${o.cal ? `<dt>Dirección</dt><dd>${esc(titulo(o.cal))}</dd>` : ''}</dl>
+  <a class="enlace" href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" target="_blank" rel="noopener">${SVG.pin}Abrir en Google Maps</a><button class="compartir" data-accion="copiar">Copiar enlace</button>
+  <h4 class="etq">Montos</h4>
+  ${monto ? `<div class="tarjeta"><div style="font-size:13px;color:var(--sec)">Monto de inversión</div><div class="monto">${pesos(monto[0])}</div><div style="font-size:12px;color:var(--sec)">Pesos, con IVA</div></div>` : `<div class="tarjeta" style="color:var(--sec);font-size:14px">Sin monto registrado.</div>`}
+  <h4 class="etq">Indicadores</h4>
+  ${inds.length ? `<div class="inds">${inds.map(([k, v, u], ki) => `<div class="ind" style="--k:${ki}"><b>${num(v, 2)}<small>${esc(unidad(u))}</small></b><span>${esc(k)}</span></div>`).join('')}</div>` : `<div class="tarjeta" style="color:var(--sec);font-size:14px">Sin indicadores registrados.</div>`}
+  <h4 class="etq">Frentes (${fr.length})</h4>
+  ${fr.length ? fr.map((f, i) => `<div class="frente"><span>${esc(titulo(f.n))}${f.ha ? `<small>${num(f.ha, 1)} ha</small>` : ''}</span><button class="mini" data-ubicar="${i}" aria-label="Ubicar ${esc(titulo(f.n))}">Ubicar</button><button class="mini" data-detalle="${i}" aria-label="Ver detalle de ${esc(titulo(f.n))}">Ver detalle</button></div>`).join('') : `<div class="tarjeta" style="color:var(--sec);font-size:14px">Esta obra tiene un solo frente.</div>`}`;
+}
+
+/* ---------- Eventos ---------- */
+document.querySelectorAll('nav.barra button').forEach((b) => b.addEventListener('click', () => abrirVista(b.dataset.vista)));
+$('#btnCerrar').addEventListener('click', cerrarHoja);
+$('#previa').addEventListener('click', (ev) => { const t = ev.target.closest('button'); if (!t) return; if (t.dataset.ficha) abrirFicha(t.dataset.ficha, false); else ocultarPrevia(); });
+$('#btnAtras').addEventListener('click', () => { const v = S.previa; S.previa = null; S.vista = null; abrirVista(v); });
+$('#btnRapido').addEventListener('click', () => { S.rapido = !S.rapido; pintar(); aviso(S.rapido ? 'Mostrando solo obras en proceso.' : 'Mostrando todas las obras.'); if (S.vista) render(); });
+$('#btnUbic').addEventListener('click', () => {
+  if (!navigator.geolocation) { aviso('Tu navegador no permite saber tu ubicación.'); return; }
+  aviso('Buscando tu ubicación…');
+  navigator.geolocation.getCurrentPosition((p) => { mapa.flyTo([p.coords.latitude, p.coords.longitude], 15); L.circleMarker([p.coords.latitude, p.coords.longitude], { radius: 8, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(mapa); aviso('Listo: estás aquí.'); },
+    () => aviso('No se pudo obtener tu ubicación. Revisa los permisos del navegador.'), { timeout: 8000 });
+});
+$('#cuerpo').addEventListener('click', (ev) => {
+  const t = ev.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.tab) { S.tab = d.tab; render(true); }
+  else if (d.grupo) { S.abiertos[d.grupo] = t.getAttribute('aria-expanded') !== 'true'; render(); }
+  else if (d.capa) { capasOn.has(d.capa) ? capasOn.delete(d.capa) : capasOn.add(d.capa); t.setAttribute('aria-checked', String(capasOn.has(d.capa))); pintar(); clearTimeout(render.t); render.t = setTimeout(() => render(), 240); }
+  else if (d.filtro !== undefined) { S.filtroEst = d.filtro || null; pintar(); render(); }
+  else if (d.obra) { if (S.vista === 'buscar' && S.q.trim()) guardarReciente(S.q.trim()); abrirFicha(d.obra, true); }
+  else if (d.base) { ponerBase(d.base); render(); }
+  else if (d.simular) { S.simular = d.simular; render(); }
+  else if (d.ubicar || d.detalle) {
+    const f = S.ficha.fr[Number(d.ubicar ?? d.detalle)];
+    if (frenteCapa) mapa.removeLayer(frenteCapa);
+    frenteCapa = L.geoJSON(f.g, { style: { color: '#672c7b', weight: 4, fillOpacity: .15, dashArray: '6 6' } }).addTo(mapa);
+    mapa.flyToBounds(frenteCapa.getBounds(), { padding: [40, 40], duration: .8 });
+    if (d.detalle) aviso(`${titulo(f.n)}: ${f.ha ? num(f.ha, 1) + ' hectáreas' : 'sin superficie registrada'} · frente de ${titulo(S.ficha.n)}.`);
+  }
+  else if (d.accion === 'encender') { Object.keys(D.programas).forEach((i) => capasOn.add(i)); pintar(); render(); }
+  else if (d.accion === 'apagar') { capasOn.clear(); pintar(); render(); }
+  else if (d.accion === 'ircapas') abrirVista('capas');
+  else if (d.accion === 'reintentar') { S.simular = 'normal'; S.errorDatos = false; render(); }
+  else if (d.accion === 'guia') { cerrarHoja(); guia(0); }
+  else if (d.accion === 'copiar') { navigator.clipboard?.writeText(location.href).then(() => aviso('Enlace copiado: abre esta obra directo.'), () => aviso(`Enlace: ${location.href}`)) ?? aviso(`Enlace: ${location.href}`); }
+  else if (d.reciente) { S.q = d.reciente; render(); }
+  else if (d.accion === 'actualizar') { aviso('Actualizando…'); ciclarVivo(false); }
+});
+
+/* Arrastre de la hoja */
+{
+  const h = $('#hoja'), asa = $('#asa'); let y0 = 0, a0 = 0, mov = false;
+  asa.addEventListener('pointerdown', (e) => { y0 = e.clientY; a0 = h.getBoundingClientRect().height - 0; mov = false; h.classList.add('arrastre'); asa.setPointerCapture(e.pointerId); });
+  asa.addEventListener('pointermove', (e) => { if (!asa.hasPointerCapture(e.pointerId)) return; const dy = y0 - e.clientY; if (Math.abs(dy) > 4) mov = true; h.style.setProperty('--alto', `${Math.max(0, Math.min(window.innerHeight * .92, a0 + dy))}px`); });
+  asa.addEventListener('pointerup', (e) => { h.classList.remove('arrastre'); const r = h.getBoundingClientRect().height / window.innerHeight;
+    if (!mov) { altoHoja(h.dataset.estado === 'media' ? 'completa' : 'media'); return; }
+    if (r < .3) cerrarHoja(); else altoHoja(r < .72 ? 'media' : 'completa'); });
+  asa.addEventListener('keydown', (e) => { if (e.key === 'ArrowUp') altoHoja('completa'); if (e.key === 'ArrowDown') h.dataset.estado === 'completa' ? altoHoja('media') : cerrarHoja(); });
+  window.addEventListener('resize', () => { if (h.dataset.estado !== 'cerrada') altoHoja(h.dataset.estado); });
+}
+
+/* Guía de bienvenida */
+const PASOS = [
+  ['Bienvenida', 'Aquí ves las obras de la Secretaría en el mapa: puntos, líneas y polígonos. Toca cualquiera para ver su foto, estatus y avance.', '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>'],
+  ['Buscar', 'Con «Buscar» encuentras una obra por nombre, programa, colonia o área. El mapa vuela hasta ella.', SVG.bus],
+  ['Capas', 'En «Capas» prendes o apagas programas. Agrúpalos por tipo de capa, por área responsable o por eje.', SVG.ok],
+  ['En vivo', 'Arriba ves cuándo se actualizaron los datos; cambian solos. En «Obras» ves las obras de la zona del mapa con su foto, estatus y avance.', '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></svg>']
+];
+function guia(i) {
+  const g = $('#guia'); if (i >= PASOS.length) { g.classList.add('sale'); setTimeout(() => { g.hidden = true; g.classList.remove('sale'); }, 210); try { localStorage.setItem('visorObrasGuia', '1'); } catch (e) {} return; }
+  const [t, x, ic] = PASOS[i];
+  $('#guiaTit').textContent = t; $('#guiaTxt').textContent = x; $('#guiaIco').innerHTML = ic;
+  $('#guiaPts').querySelectorAll('i').forEach((p, k) => p.classList.toggle('on', k === i));
+  $('#guiaSig').textContent = i === PASOS.length - 1 ? 'Empezar' : 'Siguiente';
+  $('#guiaSig').onclick = () => guia(i + 1);
+  ['#guiaIco', '#guiaTit', '#guiaTxt'].forEach((s, k) => { const el = $(s); el.classList.remove('paso'); el.offsetWidth; el.style.animationDelay = `${k * 50}ms`; el.classList.add('paso'); });
+  g.hidden = false; $('#guiaSig').focus();
+}
+$('#guiaSaltar').addEventListener('click', () => guia(99));
+
+/* ---------- Arranque ---------- */
+async function arrancar() {
+  const barra = $('#cargaBarra'), txt = $('#cargaTxt');
+  txt.textContent = 'Conectando con las obras…'; barra.style.width = '18%';
+  let datos = null, deCopia = false;
+  const copia = await leerCopia();
+  if (copia) { try { datos = adaptar(JSON.parse(copia)); deCopia = true; } catch (e) { datos = null; } }
+  if (!datos) {
+    const lento = setTimeout(() => { txt.textContent = 'La conexión está lenta. Seguimos descargando…'; }, 8000);
+    datos = await traerVivo((n) => { barra.style.width = `${Math.min(55, 18 + n / 120000)}%`; txt.textContent = `Descargando obras… ${num(n / 1048576, 1)} MB`; });
+    clearTimeout(lento);
+  }
+  if (!datos || !datos.obras.length) {
+    txt.textContent = 'No se pudieron cargar las obras. Revisa tu conexión.';
+    $('#carga').setAttribute('role', 'alert');
+    if (!$('#reintentar')) { const b = document.createElement('button'); b.id = 'reintentar'; b.className = 'sig'; b.textContent = 'Reintentar'; b.style.cssText = 'min-height:48px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-on);font-weight:700;padding:0 22px'; b.onclick = () => { b.remove(); arrancar(); }; $('#carga').appendChild(b); }
+    return;
+  }
+  D = datos;
+  const ids = Object.keys(D.programas);
+  barra.style.width = '60%'; txt.textContent = `Cargando capas… ${ids.length} en catálogo`;
+  ids.forEach((i) => capasOn.add(i));
+  construir(); pintar(); S.cargando = false;
+  barra.style.width = '100%'; txt.textContent = `${num(D.obras.length)} obras listas`;
+  setTimeout(() => {
+    const c = $('#carga'); c.classList.add('sale'); document.body.classList.add('listo'); dibujarTrazos(); setTimeout(() => { c.hidden = true; }, 520);
+    estadoVivo();
+    clearTimeout(ciclarVivo.t);
+    if (deCopia) { ponerVivo('conectando', 'Actualizando…'); ciclarVivo(false); } else ciclarVivo.t = setTimeout(() => ciclarVivo(false), 60000);
+    let vista = false; try { vista = localStorage.getItem('visorObrasGuia') === '1'; } catch (e) {}
+    if (!vista && !location.hash) setTimeout(() => guia(0), 450);
+    abrirDesdeEnlace();
+  }, 250);
+}
+if (typeof L === 'undefined') { $('#cargaTxt').textContent = 'No se pudo cargar el mapa. Revisa tu conexión y recarga la página.'; $('#carga').setAttribute('role', 'alert'); }
+else { iniciarMapa(); arrancar(); }
+}
+</script>
+
+</body>
+</html>

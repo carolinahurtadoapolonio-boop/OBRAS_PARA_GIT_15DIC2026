@@ -1,0 +1,344 @@
+/* Ficha territorial por alcaldía (Reporte.tsx): hojas tamaño carta en pantalla y al imprimir. */
+.rp {
+  position: fixed; inset: 0; z-index: 60; overflow-y: auto; padding: 0 0 3rem;
+  background: #ece6f0; font-family: Roboto, system-ui, sans-serif; color: var(--ut-tinta); font-variant-numeric: tabular-nums;
+}
+.rp-barra {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 1.25rem; margin-bottom: 1.5rem;
+  background: rgb(255 253 255 / 0.94); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--ut-filete);
+}
+.rp-barra p { flex: 1; display: grid; margin: 0; font-size: 0.95rem; }
+.rp-barra p span { font-size: 0.78rem; color: var(--ut-tinta-3); }
+.rp-barra .ut-btn { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+.rp-hoja {
+  position: relative; box-sizing: border-box; width: 8.5in; min-height: 11in; margin: 0 auto 1.5rem; padding: 0.55in 0.55in 0.9in;
+  background: #fff; box-shadow: 0 18px 44px -22px rgb(53 18 66 / 0.42); overflow: hidden;
+}
+.rp-hoja::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: linear-gradient(90deg, #fccc00 0 12%, #843090 12% 27%, #f4a9b6 27% 38%, #006c30 38% 47%, #d81878 47% 58%, #f07818 58% 72%, #9cc018 72% 84%, #e40054 84% 100%); }
+.rp-hoja-h { width: 11in; min-height: 8.5in; height: 8.5in; padding: 0.4in; display: grid; grid-template-columns: 1fr 2.9in; gap: 0.3in; }
+
+.rp-ante { margin: 0; font-size: 9pt; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #e40054; }
+.rp-cab { display: flex; align-items: center; gap: 0.25in; padding-bottom: 0.18in; border-bottom: 2px solid var(--ut-morado); }
+.rp-cab img { height: 0.62in; width: auto; }
+.rp-cab-txt { flex: 1; min-width: 0; padding-left: 0.2in; border-left: 1px solid var(--ut-filete); }
+.rp-cab-tit { margin: 0.04in 0 0; font-size: 11pt; font-weight: 700; color: var(--ut-tinta-2); }
+.rp-cab h1 { margin: 0.02in 0 0; font-size: 26pt; font-weight: 900; line-height: 1; letter-spacing: -0.02em; color: var(--ut-morado); }
+.rp-cab-fecha { display: grid; justify-items: end; gap: 0.06in; text-align: right; }
+.rp-etiqueta { padding: 0.04in 0.14in; border-radius: 99px; background: var(--ut-morado); color: #fff; font-size: 8.5pt; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.rp-cab-fecha small { font-size: 8.5pt; color: var(--ut-tinta-3); }
+.rp-filtros { margin: 0.12in 0 0; padding: 0.06in 0.12in; border-radius: 8px; background: var(--ut-suave); font-size: 8.5pt; color: var(--ut-tinta-2); }
+
+.rp-bloque { margin-top: 0.24in; }
+.rp-h2 { margin: 0 0 0.12in; font-size: 11pt; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ut-morado); }
+.rp-h2 small { font-weight: 700; color: var(--ut-tinta-3); }
+.rp-estatus-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.12in; }
+.rp-kpi { display: grid; gap: 0.02in; padding: 0.12in 0.14in; border-radius: 12px; background: color-mix(in srgb, var(--e) 10%, #fff); box-shadow: inset 0 4px 0 var(--e); }
+.rp-kpi span { font-size: 8.5pt; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ut-tinta-2); }
+.rp-kpi b { font-size: 28pt; font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: var(--e); }
+.rp-kpi small { font-size: 8pt; color: var(--ut-tinta-3); }
+.rp-proporcion { display: flex; gap: 2px; height: 8px; margin-top: 0.1in; border-radius: 99px; overflow: hidden; }
+.rp-totales { display: grid; grid-template-columns: 0.8fr 0.8fr 0.8fr 2.2fr; gap: 0.12in; margin-top: 0.14in; }
+.rp-totales > div { display: grid; align-content: start; gap: 0.03in; padding: 0.1in 0.14in; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--ut-filete); }
+.rp-totales span { font-size: 8pt; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ut-tinta-3); }
+.rp-totales b { font-size: 18pt; font-weight: 900; color: var(--ut-tinta); }
+.rp-totales-dg p, .rp-dgs { display: flex; flex-wrap: wrap; gap: 0.05in; margin: 0.02in 0 0; }
+.rp-totales-dg em, .rp-dgs em, .rp-dg {
+  display: inline-flex; align-items: center; gap: 0.04in; padding: 0.02in 0.09in; border-radius: 99px; font-style: normal;
+  font-size: 8pt; font-weight: 800; letter-spacing: 0.03em; color: #fff; background: var(--c);
+}
+.rp-totales-dg em b, .rp-dgs em b { font-size: 8.5pt; color: #fff; }
+
+.rp-tabla { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.rp-tabla thead { display: table-header-group; }
+.rp-tabla th { padding: 0.06in 0.06in; border-bottom: 1.5px solid var(--ut-tinta); font-size: 7.5pt; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; color: var(--ut-tinta-3); }
+.rp-tabla td { padding: 0.055in 0.06in; border-bottom: 1px solid var(--ut-filete); vertical-align: middle; }
+.rp-tabla tr { break-inside: avoid; }
+.rp-num { text-align: right; white-space: nowrap; }
+.rp-tabla-programas th:not(:first-child) { text-align: right; }
+.rp-prog { display: inline-flex; align-items: center; gap: 0.07in; font-weight: 700; }
+.rp-tabla-programas td { vertical-align: middle; }
+.rp-tabla-programas .rp-num { vertical-align: middle; }
+.rp-mini { display: block; width: 0.55in; height: 4px; margin: 3px 0 0 auto; border-radius: 99px; background: var(--ut-suave); overflow: hidden; }
+.rp-mini span { display: block; height: 100%; }
+.rp-eje td { padding-top: 0.1in; font-size: 8pt; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 70%, #000); border-bottom: 1.5px solid var(--c); }
+.rp-eje i { display: inline-grid; place-items: center; width: 0.19in; height: 0.19in; margin-right: 0.06in; border-radius: 5px; background: var(--c); color: #fff; font-style: normal; font-size: 7.5pt; }
+.rp-otras td { color: var(--ut-tinta-3); }
+
+.rp-swatch { flex: none; display: inline-block; width: 0.13in; height: 0.13in; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px color-mix(in srgb, var(--c) 40%, transparent); }
+.rp-swatch[data-forma='linea'] { height: 0.05in; width: 0.2in; border-radius: 99px; box-shadow: none; }
+.rp-swatch[data-forma='poligono'] { border-radius: 3px; opacity: 0.85; }
+.rp-swatch-icono { flex: none; display: inline-block; width: 0.17in; height: 0.19in; object-fit: contain; }
+.rp-programa-cab > .rp-swatch-icono { margin-top: 0.12in; width: 0.3in; height: 0.34in; }
+
+.rp-onda { position: absolute; left: 0; right: 0; bottom: 0; height: 0.55in;
+  background: url('../assets/franja-interior.webp') repeat-x left bottom / auto 100%;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 38C150 8 300 8 450 30s300 38 450 14 225-34 300-22V120H0z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 38C150 8 300 8 450 30s300 38 450 14 225-34 300-22V120H0z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+
+/* Mapa */
+.rp-mapa { min-height: 0; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ut-filete); background: var(--ut-suave); display: grid; place-items: center; }
+.rp-mapa img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.rp-sin-mapa { color: var(--ut-tinta-3); font-size: 10pt; }
+.rp-leyenda { display: flex; flex-direction: column; gap: 0.04in; min-height: 0; padding: 0.18in 0.2in; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--ut-filete); border-left: 6px solid var(--ut-morado); overflow: hidden; }
+.rp-leyenda-logo { height: 0.48in; width: auto; align-self: flex-start; margin-bottom: 0.08in; }
+.rp-leyenda h2 { margin: 0; font-size: 19pt; font-weight: 900; letter-spacing: -0.02em; color: var(--ut-morado); }
+.rp-leyenda-total { margin: 0 0 0.06in; font-size: 9pt; color: var(--ut-tinta-2); }
+.rp-leyenda-total b { font-size: 12pt; color: var(--ut-tinta); }
+.rp-leyenda h3 { margin: 0.1in 0 0.03in; padding-top: 0.06in; border-top: 1px solid var(--ut-filete); font-size: 7.5pt; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ut-tinta-3); }
+.rp-leyenda ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.035in; }
+.rp-leyenda li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.07in; font-size: 8pt; line-height: 1.15; }
+.rp-leyenda li b { font-weight: 900; }
+.rp-punto { width: 0.12in; height: 0.12in; border-radius: 50%; }
+.rp-ubicacion { width: 1.7in; height: auto; margin-top: 0.04in; }
+.rp-ubicacion path { fill: #efe8f2; stroke: #fff; stroke-width: 1; }
+.rp-ubicacion path[data-esta] { fill: var(--ut-morado); }
+.rp-fuente { margin: auto 0 0; font-size: 6.5pt; color: var(--ut-tinta-4); }
+
+/* Anexo por programa */
+.rp-anexo { min-height: 0; padding-bottom: 0.55in; }
+.rp-anexo-eje { margin-bottom: 0.08in; color: var(--ut-morado); }
+.rp-programa-cab { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 0.14in; padding-bottom: 0.14in; border-bottom: 2px solid var(--ut-morado); }
+.rp-programa-cab > .rp-swatch { margin-top: 0.2in; width: 0.2in; height: 0.2in; }
+.rp-programa-cab h2 { margin: 0.02in 0 0.06in; font-size: 15pt; font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; }
+.rp-pastillas { display: flex; gap: 0.06in; }
+.rp-pastillas span { display: grid; min-width: 0.62in; padding: 0.05in 0.08in; border-radius: 10px; background: color-mix(in srgb, var(--e, #672c7b) 10%, #fff); box-shadow: inset 0 3px 0 var(--e, #672c7b); }
+.rp-pastillas small { font-size: 6.5pt; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ut-tinta-3); white-space: nowrap; }
+.rp-pastillas b { font-size: 15pt; font-weight: 900; line-height: 1.05; color: var(--e, #672c7b); }
+.rp-alcances { margin: 0.14in 0; padding: 0.1in 0.14in; border-radius: 12px; background: var(--ut-suave); }
+.rp-alcances h3 { margin: 0 0 0.06in; font-size: 8pt; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ut-morado); }
+.rp-alcances ul { margin: 0; padding-left: 0.16in; columns: 2; column-gap: 0.3in; font-size: 7.8pt; line-height: 1.4; }
+.rp-alcances li { break-inside: avoid; }
+.rp-alcances li::marker { color: #d81878; }
+.rp-tabla-obras td:nth-child(2) b { font-weight: 700; }
+.rp-n { width: 0.25in; color: var(--ut-tinta-4); }
+.rp-sin-frente { display: block; font-size: 7pt; color: #c14118; }
+/* Estatus de SICOPS (7 dic 2026): debajo del ejecutivo, «sin inicio físico» y lo capturado, en letra chica. */
+.rp-sin-inicio, .rp-capturado { display: block; margin-top: 0.01in; font-size: 6.5pt; line-height: 1.15; color: #555; white-space: nowrap; }
+.rp-sin-inicio { font-weight: 700; color: #92400e; }
+.co-capturado { display: block; font-size: 0.7em; font-weight: 600; color: #555; }
+.rp-estatus { display: inline-block; padding: 0.02in 0.08in; border-radius: 99px; font-size: 7.5pt; font-weight: 800; white-space: nowrap; color: color-mix(in srgb, var(--e) 80%, #000); background: color-mix(in srgb, var(--e) 14%, #fff); }
+/* 9 dic 2026: en las tablas, el estatus largo («Inaugurada / Entregada») parte en dos renglones y no se encima en la columna de al lado. */
+td .rp-estatus { max-width: 100%; white-space: normal; line-height: 1.15; border-radius: 0.09in; text-align: center; overflow-wrap: break-word; } /* 14 dic: «anywhere» encogía la columna y cortaba «Termi-nada» */
+.rp-avance { white-space: nowrap; }
+.rp-avance b { margin-left: 0.05in; font-size: 8pt; }
+.rp-barra-av { display: inline-block; vertical-align: middle; width: 0.65in; height: 6px; border-radius: 99px; background: var(--ut-suave); overflow: hidden; }
+.rp-barra-av span { display: block; height: 100%; }
+.rp-avance small { color: var(--ut-tinta-4); font-style: italic; }
+.rp-colonia { font-size: 7.8pt; color: var(--ut-tinta-2); }
+
+/* Impresión: solo las hojas, a tamaño real */
+/* Secciones del reporte ejecutivo */
+.rp-cab h1[data-largo] { font-size: 19pt; line-height: 1.08; }
+.rp-leyenda h2[data-largo] { font-size: 14pt; line-height: 1.1; }
+.rp-listado { margin-top: 0.16in; }
+.rp-listado .rp-programa-cab { margin-bottom: 0.06in; }
+.rp-programa-cab h3 { margin: 0.02in 0 0.05in; font-size: 13pt; font-weight: 900; line-height: 1.12; }
+.rp-programa-linea { display: flex; align-items: center; gap: 0.08in; margin: 0 0 0.06in; font-size: 10pt; color: var(--ut-tinta-2); }
+.rp-programa-linea b { color: var(--ut-tinta); }
+.rp-grupo td { padding-top: 0.1in; font-size: 8.5pt; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ut-morado); border-bottom: 1.5px solid var(--ut-morado); }
+.rp-grupo td b { margin-left: 0.08in; padding: 0.01in 0.07in; border-radius: 99px; background: var(--ut-suave); color: var(--ut-tinta); font-size: 8pt; }
+.rp-tabla-obras td:nth-child(2) { width: 50%; }
+.rp-anexo-tit { margin-top: 0.02in; }
+.rp-anexo-prog { margin-top: 0.18in; }
+.rp-programa-cab-min { grid-template-columns: auto 1fr; padding-bottom: 0.08in; }
+.rp-info { margin: 0.12in 0; }
+.rp-info h4, .rp-alcances h4 { margin: 0 0 0.06in; font-size: 8pt; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ut-morado); }
+.rp-info h4 small, .rp-alcances h4 small { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ut-tinta-3); }
+.rp-info .rp-tabla td { font-size: 8.5pt; }
+.rp-tenue { color: var(--ut-tinta-3); font-size: 7.5pt !important; }
+.rp-accion { break-inside: avoid; margin-top: 0.08in; }
+.rp-accion-tit { margin: 0 0 0.03in; font-size: 8.5pt; font-weight: 900; color: var(--ut-tinta); }
+.rp-accion ul { margin: 0; padding-left: 0.16in; columns: 2; column-gap: 0.3in; font-size: 7.8pt; line-height: 1.4; }
+.rp-accion li { break-inside: avoid; }
+.rp-accion li::marker { color: #d81878; }
+.rp-alcances ul { columns: 2; }
+
+/* Impresión: solo las hojas, a tamaño real */
+@media print {
+  html.rp-imprimiendo, html.rp-imprimiendo body { overflow: visible !important; height: auto !important; background: #fff !important; }
+  html.rp-imprimiendo #root { display: none !important; }
+  .rp { position: static; overflow: visible; padding: 0; background: #fff; }
+  .rp-barra, .rp-onda { display: none; }
+  .rp-hoja { margin: 0; box-shadow: none; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rp-hoja-flujo { min-height: 0; overflow: visible; }
+  .rp-hoja-h { page: horizontal; }
+  .rp-anexo-eje, .rp-programa-cab, .rp-programa-linea, .rp-accion-tit, .rp-info h4, .rp-alcances h4 { break-inside: avoid; break-after: avoid; }
+  .rp-hoja:last-child { break-after: auto; }
+}
+/* Totales: casillas de ancho fijo y la de Direcciones Generales ocupa el resto. */
+.rp-totales, .rp-totales[data-sin-obras] { display: flex; }
+.rp-totales > div { flex: 0 0 1.35in; }
+.rp-totales > .rp-totales-dg { flex: 1 1 auto; }
+
+/* Resumen por programa / por alcaldía: lectura rápida, sin colores ni gráficas. */
+.rp-resumen { font-size: 9.5pt; }
+.rp-resumen th:last-child, .rp-resumen td:last-child { text-align: right; }
+.rp-resumen td { padding: 0.07in 0.06in; }
+.rp-res-eje td { padding-top: 0.14in; font-size: 7.5pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ut-tinta-3); border-bottom: 1px solid var(--ut-tinta-4); }
+.rp-res-obras { white-space: nowrap; color: var(--ut-tinta-2); }
+.rp-res-obras b { font-weight: 900; color: var(--ut-tinta); }
+.rp-resumen .rp-res-eje td { text-align: left; }
+
+/* Resumen ejecutivo (v6): tarjetas por eje con su color de capítulo; cifra grande por programa. */
+.rp-ejes { columns: 2; column-gap: 0.18in; }
+.rp-eje-tarjeta {
+  break-inside: avoid; display: grid; margin: 0 0 0.16in; padding: 0.12in 0.16in 0.08in; border-radius: 14px;
+  background: color-mix(in srgb, var(--c) 6%, #fff); box-shadow: inset 4px 0 0 var(--c);
+}
+.rp-eje-tarjeta header { display: flex; align-items: center; gap: 0.09in; margin-bottom: 0.05in; }
+.rp-eje-tarjeta header i { flex: none; display: grid; place-items: center; width: 0.26in; height: 0.26in; border-radius: 7px; background: var(--c); color: #fff; font-style: normal; font-size: 10pt; font-weight: 900; }
+.rp-eje-tarjeta header span { font-size: 8pt; font-weight: 800; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 70%, #000); }
+.rp-prog-fila { display: flex; align-items: center; justify-content: space-between; gap: 0.12in; padding: 0.06in 0; }
+.rp-prog-fila + .rp-prog-fila { border-top: 1px dashed color-mix(in srgb, var(--c) 22%, transparent); }
+.rp-prog-fila > span { font-size: 9.5pt; font-weight: 700; line-height: 1.2; color: var(--ut-tinta); }
+.rp-cifra { flex: none; display: grid; justify-items: end; text-align: right; }
+.rp-cifra b { font-size: 19pt; font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: var(--ut-tinta); }
+.rp-cifra small { display: inline-flex; align-items: center; gap: 0.04in; margin-top: 0.02in; font-size: 7.5pt; font-weight: 700; color: var(--ut-tinta-3); white-space: nowrap; }
+.rp-cifra small i { width: 0.07in; height: 0.07in; border-radius: 50%; }
+.rp-eje-otras { opacity: 0.85; }
+.rp-alc-mosaicos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.1in; }
+.rp-alc-mosaico { break-inside: avoid; display: grid; gap: 0.03in; padding: 0.1in 0.12in; border-radius: 12px; background: var(--ut-suave); box-shadow: inset 0 3px 0 var(--ut-morado); }
+.rp-alc-mosaico > span { font-size: 8pt; font-weight: 800; line-height: 1.15; color: var(--ut-tinta-2); }
+.rp-alc-mosaico .rp-cifra { justify-items: start; text-align: left; }
+.rp-alc-mosaico .rp-cifra b { font-size: 18pt; color: var(--ut-morado); }
+.rp-alc-mosaicos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rp-alc-mosaico { min-width: 0; }
+.rp-alc-mosaico .rp-cifra small { white-space: normal; flex-wrap: wrap; line-height: 1.25; }
+
+/* v7: tarjetas de eje en una sola columna, en orden; un renglón por programa. */
+.rp-ejes { columns: auto; display: grid; gap: 0.12in; }
+.rp-eje-tarjeta { margin: 0; padding: 0.1in 0.18in 0.06in; }
+.rp-prog-fila { padding: 0.05in 0; }
+.rp-prog-fila .rp-cifra { display: flex; align-items: baseline; gap: 0.12in; }
+.rp-prog-fila .rp-cifra small { order: 1; margin: 0; }
+.rp-prog-fila .rp-cifra b { order: 2; min-width: 0.55in; text-align: right; font-size: 17pt; }
+.rp-bloque-primero { margin-top: 0; }
+
+/* Formato de hojas: márgenes de página y pie con título y número de página (Chrome). */
+@page {
+  size: letter; margin: 0.45in 0.5in 0.55in;
+  @bottom-left { content: "Ficha territorial"; font: 600 7.5pt Roboto, sans-serif; color: #6f6478; }
+  @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 700 7.5pt Roboto, sans-serif; color: #672c7b; }
+}
+@page horizontal { size: letter landscape; margin: 0.4in 0.45in 0.5in; }
+@media print {
+  .rp-hoja { width: auto; min-height: 0; padding: 0.12in 0 0; }
+  .rp-hoja::before { top: 0; }
+  .rp-hoja-h { width: auto; height: 7.45in; min-height: 0; padding: 0.15in 0 0; }
+  .rp-hoja, .rp-hoja-listado, .rp-anexo { break-after: page; }
+  .rp-hoja:last-child { break-after: auto; }
+}
+
+/* v7b: resumen compacto para que la hoja 1 contenga el resumen completo. */
+.rp-cab { padding-bottom: 0.12in; }
+.rp-cab img { height: 0.5in; }
+.rp-cab h1 { font-size: 22pt; }
+.rp-bloque { margin-top: 0.16in; }
+.rp-h2 { margin-bottom: 0.08in; font-size: 10pt; }
+.rp-kpi { padding: 0.08in 0.12in; }
+.rp-kpi b { font-size: 22pt; }
+.rp-proporcion { margin-top: 0.07in; height: 6px; }
+.rp-totales { margin-top: 0.1in; }
+.rp-totales > div { padding: 0.07in 0.12in; }
+.rp-totales b { font-size: 15pt; }
+.rp-ejes { gap: 0.08in; }
+.rp-eje-tarjeta { break-inside: auto; padding: 0.07in 0.16in 0.03in; }
+.rp-eje-tarjeta header { margin-bottom: 0.02in; break-after: avoid; }
+.rp-eje-tarjeta header i { width: 0.22in; height: 0.22in; font-size: 9pt; }
+.rp-eje-tarjeta header span { font-size: 7.5pt; }
+.rp-prog-fila { padding: 0.035in 0; break-inside: avoid; }
+.rp-prog-fila > span { font-size: 9pt; }
+.rp-prog-fila .rp-cifra b { font-size: 14pt; }
+
+/* v8: identificación (qué se analiza) antes del resumen, y contexto de filtros en pequeño. */
+.rp-cab-tit { font-size: 12pt; font-weight: 800; color: var(--ut-tinta); }
+.rp-ident { display: flex; align-items: center; justify-content: space-between; gap: 0.3in; margin-top: 0.18in; padding: 0.16in 0.24in; border-radius: 18px;
+  background: linear-gradient(120deg, #672c7b, #843090 70%, #d81878); color: #fff; box-shadow: 0 16px 34px -20px rgb(53 18 66 / 0.75); }
+.rp-ident-nombre { min-width: 0; }
+.rp-ident-nivel { margin: 0; font-size: 8.5pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
+.rp-ident-nivel b { font-weight: 900; }
+.rp-ident h1 { margin: 0.03in 0 0; font-size: 30pt; font-weight: 900; line-height: 1.02; letter-spacing: -0.025em; color: #fff; }
+.rp-ident h1[data-largo] { font-size: 20pt; line-height: 1.08; }
+.rp-ident-cifras { flex: none; display: flex; gap: 0.12in; }
+.rp-ident-cifras div { display: grid; justify-items: center; min-width: 1.15in; padding: 0.08in 0.14in; border-radius: 14px; background: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); }
+.rp-ident-cifras b { font-size: 30pt; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+.rp-ident-cifras span { margin-top: 0.03in; font-size: 8pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.rp-contexto { margin: 0.08in 0.04in 0; font-size: 8pt; line-height: 1.4; color: var(--ut-tinta-3); font-style: italic; }
+
+/* Una tarjeta de eje no se parte entre hojas (cada una cabe en una hoja). */
+.rp-eje-tarjeta { break-inside: avoid; }
+/* v8b: más compacto para que identificación + resumen + obras por programa quepan en la hoja 1. */
+.rp-ident { margin-top: 0.12in; padding: 0.1in 0.2in; }
+.rp-ident h1 { font-size: 26pt; }
+.rp-ident-cifras div { padding: 0.06in 0.12in; min-width: 1.05in; }
+.rp-ident-cifras b { font-size: 25pt; }
+.rp-contexto { margin-top: 0.05in; }
+.rp-bloque { margin-top: 0.12in; }
+.rp-kpi { padding: 0.06in 0.12in; }
+.rp-kpi b { font-size: 19pt; }
+.rp-kpi small { font-size: 7.5pt; }
+.rp-totales { margin-top: 0.08in; }
+.rp-totales > div { padding: 0.05in 0.12in; }
+.rp-ejes { gap: 0.06in; }
+.rp-eje-tarjeta { padding: 0.05in 0.16in 0.02in; }
+.rp-prog-fila { padding: 0.025in 0; }
+.rp-prog-fila .rp-cifra b { font-size: 13pt; }
+
+/* v9: estatus en texto de color (sin puntos) y contexto un poco más abajo. */
+.rp-cifra small { gap: 0; }
+.rp-cifra small em { font-style: normal; font-size: 8.5pt; font-weight: 800; letter-spacing: 0.01em; }
+.rp-cifra-sep { margin: 0 0.03in; color: var(--ut-tinta-4); font-weight: 700; }
+.rp-contexto { margin-top: 0.12in; margin-bottom: 0.04in; }
+
+/* v10: colonia en el listado (entre la obra y la DG). */
+.rp-tabla-obras td:nth-child(2) { width: 34%; }
+.rp-tabla-obras td.rp-colonia { width: 22%; font-size: 7.8pt; line-height: 1.25; color: var(--ut-tinta-2); }
+
+/* v11: dato complementario bajo el nombre de la obra (nivel, luminarias, km). */
+.rp-complemento { display: block; margin-top: 0.015in; font-size: 7.5pt; font-weight: 700; color: var(--ut-morado); }
+
+/* v12: reparto por Dirección General bajo el nombre del programa (partición del mismo total). */
+.rp-prog-fila > span { display: grid; gap: 0.02in; }
+.rp-reparto-dg { display: flex; flex-wrap: wrap; gap: 0.04in; }
+.rp-reparto-dg em { display: inline-flex; align-items: center; gap: 0.03in; padding: 0.005in 0.06in; border-radius: 99px; font-style: normal;
+  font-size: 6.8pt; font-weight: 800; letter-spacing: 0.03em; color: color-mix(in srgb, var(--c) 70%, #000); background: color-mix(in srgb, var(--c) 12%, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
+.rp-reparto-dg em b { font-weight: 900; }
+/* v12b: chips de DG en la misma línea que el programa (sin sumar altura). */
+.rp-prog-fila > span { display: flex; flex-wrap: wrap; align-items: center; gap: 0.03in 0.08in; }
+
+/* v13 (observaciones GAM, 8 nov): menos color. Filete morado liso en lugar del multicolor; sin barra de
+   proporción por estatus; tarjetas de estatus blancas (el color queda solo en la cifra). */
+.rp-hoja::before { height: 4px; background: var(--ut-morado, #672c7b); }
+.rp-kpi { background: #fff; box-shadow: inset 0 0 0 1px var(--ut-filete, #e6e0ea), inset 0 3px 0 var(--e); }
+/* Totales del programa en el encabezado del listado. */
+.rp-prog-totales { margin: 0.02in 0 0; font-size: 8.5pt; line-height: 1.3; color: var(--ut-morado, #672c7b); }
+.rp-prog-totales b { font-weight: 900; }
+.rp-prog-totales small { font-size: 7.5pt; font-weight: 600; color: var(--ut-tinta-3); }
+.rp-programa-linea + .rp-prog-totales { margin: -0.02in 0 0.06in; }
+/* Leyenda del mapa por eje y programa, con número de obras. */
+.rp-leyenda h3.rp-leyenda-eje { color: color-mix(in srgb, var(--c) 70%, #000); }
+.rp-leyenda li > span b { font-weight: 800; color: var(--ut-tinta-2); }
+/* Leyenda compacta (caben 15+ programas) y la ubicación se ajusta al espacio que queda. */
+.rp-leyenda { gap: 0.02in; padding: 0.14in 0.18in; }
+.rp-leyenda-logo { height: 0.4in; margin-bottom: 0.04in; }
+.rp-leyenda h3 { margin: 0.06in 0 0.02in; padding-top: 0.04in; font-size: 7pt; }
+.rp-leyenda ul { gap: 0.02in; }
+.rp-leyenda li { font-size: 7.4pt; line-height: 1.12; gap: 0.06in; }
+.rp-ubicacion { flex: 1 1 0; min-height: 0.7in; max-height: 1.7in; width: 100%; }
+/* Significado del asterisco de luminarias y km (pedido del 9 nov 2026), al final del listado. */
+.rp-nota-asterisco { margin: 0.12in 0 0; padding-top: 0.05in; border-top: 1px solid var(--ut-filete, #e6e0ea); font-size: 7.5pt; line-height: 1.35; color: var(--ut-tinta-2, #4a4150); break-inside: avoid; }
+/* 13 nov 2026: obras sin frente definido y metas «por definir», como en el visor; casilla «Por definir» junto a los estatus. */
+.rp-kpi-pordefinir b { color: var(--ut-tinta-2, #4a4150); }
+.rp-sinfrente { display: grid; gap: 0.05in; margin-top: 0.12in; padding: 0.09in 0.14in; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--ut-filete, #e6e0ea); break-inside: avoid; }
+.rp-sinfrente-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.02in 0.06in; margin: 0; font-size: 9.5pt; font-weight: 800; color: var(--ut-tinta, #2b2230); }
+.rp-sinfrente-cab b { font-size: 14pt; font-weight: 900; font-variant-numeric: tabular-nums; }
+.rp-sinfrente-cab small { flex-basis: 100%; font-size: 7.5pt; font-weight: 600; color: var(--ut-tinta-3, #6f6478); }
+.rp-sinfrente ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.03in 0.08in; align-items: center; }
+.rp-sinfrente li { display: contents; }
+.rp-sinfrente li span { min-width: 0; font-size: 8.5pt; font-weight: 600; color: var(--ut-tinta-2, #4a4150); }
+.rp-sinfrente li span i { font-style: normal; font-size: 7.5pt; font-weight: 700; color: var(--ut-tinta-3, #6f6478); }
+.rp-sinfrente li b { font-size: 9.5pt; font-weight: 800; color: var(--ut-tinta, #2b2230); font-variant-numeric: tabular-nums; text-align: right; }
+.rp-sinfrente li small { font-size: 7.5pt; color: var(--ut-tinta-3, #6f6478); }
+.cr-cuenta-pordefinir { margin-left: 0.06in; font-size: 8pt; font-weight: 600; color: var(--ut-tinta-3, #6f6478); }

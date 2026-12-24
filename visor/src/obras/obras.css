@@ -1,0 +1,441 @@
+/* Visor de obras terminadas: lo propio sobre la base visual de UTOPÍAS (obras-base.css). */
+
+/* Muestra del programa: punto (obras puntuales), raya (calles) o cuadro (polígonos). */
+.ob-muestra { flex: none; display: inline-block; width: 0.72rem; height: 0.72rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--ut-blanco), 0 0 0 2.5px color-mix(in srgb, var(--c) 35%, transparent); }
+.ob-muestra[data-forma='linea'] { width: 0.95rem; height: 0.3rem; border-radius: 99px; }
+.ob-muestra[data-forma='poligono'] { border-radius: 3px; background: color-mix(in srgb, var(--c) 45%, var(--ut-blanco)); box-shadow: inset 0 0 0 1.6px var(--c); }
+
+/* Tarjeta de ciudad */
+.ob-ciudad, .ut-explorador.ob-ciudad { grid-template-columns: minmax(0, 1fr) !important; justify-items: stretch; text-align: left; gap: 0.75rem; max-height: calc(100vh - 2 * var(--ut-gap)); overflow-y: auto; }
+.ob-ciudad > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+.ob-cab { display: grid; gap: 0.55rem; justify-items: start; }
+.ob-cab img { width: clamp(10rem, 11vw, 13rem); height: auto; }
+.ob-cab .ut-antetitulo { margin: 0; font-size: 0.66rem; letter-spacing: 0.14em; }
+.ob-cab h1 { margin: 0.1rem 0 0; font-size: clamp(1.35rem, 1.5vw, 1.7rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.01em; color: var(--ut-tinta); }
+.ob-cab h1 span { display: block; font-size: 0.62em; font-weight: 700; letter-spacing: 0.04em; color: var(--ut-morado); }
+.ob-totales { display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: 0.9rem; padding: 0.7rem 0.85rem; border-radius: 14px; background: var(--ut-suave); }
+.ob-totales .ut-explorador-total { margin: 0; justify-content: start; }
+.ob-totales .ut-explorador-total b { font-size: clamp(2.6rem, 2.8vw, 3.4rem); }
+.ob-totales .ut-explorador-total span { font-size: 1.15rem; }
+.ob-totales .ut-explorador-cobertura { margin: 0 0 0.35rem; align-self: end; font-size: 0.92rem; }
+.ob-monto { grid-column: 1 / -1; margin: 0.45rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.45rem; }
+.ob-monto b { font-size: 1.2rem; font-weight: 900; color: #005454; font-variant-numeric: tabular-nums; }
+.ob-monto small { font-size: 0.74rem; color: var(--ut-tinta-3); }
+
+.ob-filtros { display: grid; gap: 0.55rem; }
+.ob-segmentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2rem; padding: 0.2rem; border-radius: 12px; background: var(--ut-suave); }
+.ob-segmentos button { display: grid; gap: 0.05rem; justify-items: center; padding: 0.4rem 0.3rem; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 0.78rem; font-weight: 800; line-height: 1.15; color: var(--ut-tinta-2); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.ob-segmentos button small { font-size: 0.7rem; font-weight: 600; color: var(--ut-tinta-3); }
+.ob-segmentos button[aria-checked='true'] { background: var(--ut-morado); color: #fff; box-shadow: 0 6px 14px -8px rgb(77 31 94 / 0.7); }
+.ob-segmentos button[aria-checked='true'] small { color: rgb(255 255 255 / 0.8); }
+.ob-anios { display: flex; gap: 0.35rem; }
+.ob-anios button { flex: 1; padding: 0.35rem 0.4rem; border: 1px solid var(--ut-filete); border-radius: 99px; background: var(--ut-blanco); font: inherit; font-size: 0.82rem; font-weight: 800; color: var(--ut-tinta-2); cursor: pointer; }
+.ob-anios button small { font-weight: 600; color: var(--ut-tinta-3); }
+.ob-anios button[aria-pressed='true'] { border-color: var(--ut-morado); background: color-mix(in srgb, var(--ut-morado) 10%, var(--ut-blanco)); color: var(--ut-morado-hondo); }
+/* Direcciones Generales (16 nov 2026), debajo de los años: las mismas píldoras, con el punto de color de cada DG. */
+.ob-dgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+.ob-dgs button { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-width: 0; padding: 0.35rem 0.4rem; border: 1px solid var(--ut-filete); border-radius: 99px; background: var(--ut-blanco); font: inherit; font-size: 0.78rem; font-weight: 800; color: var(--ut-tinta-2); white-space: nowrap; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease; }
+.ob-dgs button i { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--c); }
+.ob-dgs button small { font-weight: 600; color: var(--ut-tinta-3); }
+.ob-dgs button[aria-pressed='true'] { border-color: var(--c); background: color-mix(in srgb, var(--c) 13%, var(--ut-blanco)); color: var(--ut-tinta); box-shadow: inset 0 0 0 1px var(--c); }
+.ob-dgs button:focus-visible { outline: 3px solid color-mix(in srgb, var(--ut-morado) 45%, transparent); outline-offset: 2px; }
+.ob-programas summary { display: flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0; list-style: none; cursor: pointer; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ut-tinta-3); }
+.ob-programas summary::-webkit-details-marker { display: none; }
+.ob-programas summary span { font-weight: 600; letter-spacing: 0.04em; text-transform: none; color: var(--ut-tinta-4); }
+.ob-programas summary svg { margin-left: auto; transition: transform 200ms var(--ut-ease); }
+.ob-programas[open] summary svg { transform: rotate(180deg); }
+.ob-programas ul { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 0.3rem; }
+.ob-programas li button { display: flex; align-items: center; gap: 0.45rem; width: 100%; padding: 0.34rem 0.45rem; border: 1px solid transparent; border-radius: 8px; background: none; font: inherit; font-size: 0.78rem; font-weight: 600; text-align: left; color: var(--ut-tinta-2); cursor: pointer; }
+.ob-programas li button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-programas li button small { font-weight: 700; color: var(--ut-tinta-3); font-variant-numeric: tabular-nums; }
+.ob-programas li button[aria-pressed='true'] { border-color: color-mix(in srgb, var(--ut-morado) 35%, transparent); background: color-mix(in srgb, var(--ut-morado) 8%, var(--ut-blanco)); color: var(--ut-tinta); }
+.ob-programas li button:disabled { opacity: 0.38; cursor: default; }
+/* Con programas elegidos, los demás se atenúan (siguen activos para sumarlos). */
+.ob-programas:has(button[aria-pressed='true']) li button[aria-pressed='false']:not(:disabled) { opacity: 0.6; }
+.ob-cab { position: relative; }
+.ob-cab-acciones { position: absolute; top: 0; right: 0; display: grid; justify-items: end; gap: 0.4rem; z-index: 1; }
+.ob-limpiar { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.8rem; border: 0; border-radius: 999px; background: var(--ut-morado); box-shadow: 0 2px 8px color-mix(in srgb, var(--ut-morado) 35%, transparent); font: inherit; font-size: 0.82rem; font-weight: 800; color: #fff; cursor: pointer; }
+.ob-limpiar b { display: inline-grid; place-items: center; min-width: 1.3rem; height: 1.3rem; padding: 0 0.3rem; border-radius: 999px; background: #fff; font-size: 0.72rem; font-weight: 900; color: var(--ut-morado); }
+@media (hover: hover) { .ob-limpiar:hover { filter: brightness(1.12); } }
+.ob-limpiar:focus-visible { outline: 3px solid color-mix(in srgb, var(--ut-morado) 45%, transparent); outline-offset: 2px; }
+.ob-corte { margin: 0; font-size: 0.68rem; color: var(--ut-tinta-4); }
+@media (hover: hover) and (pointer: fine) {
+  .ob-segmentos button[aria-checked='false']:hover { background: var(--ut-blanco); color: var(--ut-morado); }
+  .ob-anios button:hover { border-color: var(--ut-morado); }
+  .ob-dgs button:hover { border-color: var(--c); }
+  .ob-programas li button:not(:disabled):hover { background: var(--ut-suave); }
+}
+
+/* Carrusel de alcaldías: dos por bloque, cada una con sus obras por programa. */
+@media (min-width: 701px) and (min-height: 501px) and (orientation: landscape) {
+  .ob-carrusel .ut-ca-bloque .ut-ca-columna:nth-child(n + 3) { border-top: 0; }
+  .ob-ca-programas { gap: 0.15rem !important; }
+  .ob-ca-programas li button { display: flex !important; align-items: center; gap: 0.45rem; width: 100%; padding: 0.3rem 0.45rem !important; font-size: 0.8rem !important; text-align: left; }
+  .ob-ca-programas li button::before { display: none; }
+  .ob-ca-programas li button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ob-ca-programas li button b { font-variant-numeric: tabular-nums; }
+}
+
+/* Vista de alcaldía: obras agrupadas por programa. */
+.ob-cuenta-monto { font-weight: 600; color: #005454; }
+.ob-grupos { display: grid; gap: 0.5rem; }
+.ob-grupo-cab { display: flex; align-items: center; gap: 0.55rem; width: 100%; padding: 0.55rem 0.7rem; border: 0; border-radius: 12px; background: var(--ut-suave); font: inherit; font-size: 0.86rem; font-weight: 800; text-align: left; color: var(--ut-tinta); cursor: pointer; }
+.ob-grupo-cab span { flex: 1; min-width: 0; }
+.ob-grupo-cab b { font-variant-numeric: tabular-nums; color: var(--ut-morado); }
+.ob-grupo-cab svg { transition: transform 200ms var(--ut-ease); color: var(--ut-tinta-3); }
+.ob-grupo-cab[aria-expanded='true'] svg { transform: rotate(180deg); }
+.ob-grupo .ut-lista { margin-top: 0.3rem; }
+.ob-grupo .ut-lista-btn .ob-muestra { margin-left: 0.15rem; }
+
+/* Ficha */
+.ob-programa { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0 0 0.4rem; padding: 0.25rem 0.6rem 0.25rem 0.45rem; border-radius: 99px; background: color-mix(in srgb, var(--c) 12%, var(--ut-blanco)); font-size: 0.74rem; font-weight: 800; line-height: 1.2; color: color-mix(in srgb, var(--c) 70%, #000); }
+.ob-dato { font-size: clamp(1.05rem, 1.1vw, 1.35rem) !important; }
+.ob-ubicacion { display: grid; gap: 0.35rem; margin: 0; }
+.ob-ubicacion div { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0.5rem; }
+.ob-ubicacion dt { font-size: 0.74rem; font-weight: 700; color: var(--ut-tinta-3); }
+.ob-ubicacion dd { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--ut-tinta); }
+.ob-eje { margin: 0.2rem 0 0; font-size: 0.78rem; color: var(--ut-tinta-2); }
+.ob-eje small { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ut-tinta-4); }
+.ob-fuente { margin: 0.5rem 0 0; font-size: 0.7rem; color: var(--ut-tinta-4); }
+.ob-fuente code { display: block; margin-top: 0.15rem; font-size: 0.64rem; word-break: break-all; color: var(--ut-tinta-3); }
+.ob-previa-nota { margin: 0; font-size: 0.74rem; color: var(--ut-tinta-3); }
+/* En pantalla amplia las fotos van en la vista previa: en la ficha no se repiten. */
+@media (min-width: 701px) and (min-height: 501px) and (orientation: landscape) {
+  .ob-galeria-ficha { display: none !important; }
+}
+.ob-cuenta-monto { display: block; margin-top: 0.15rem; font-size: 0.92rem; }
+.ob-grupo .ut-lista-txt small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 700px) {
+  .ut-panel[data-nivel='ciudad'] { max-height: 58vh !important; overflow-y: auto; }
+  .ob-ciudad { max-height: none; gap: 0.55rem; }
+  .ob-cab img { width: 8.5rem; }
+  .ob-cab h1 { font-size: 1.2rem; }
+}
+
+/* Versión con todas las obras: avance físico y buscador de programas. */
+.ob-avance .ut-bloque-total b { font-size: clamp(1.4rem, 1.5vw, 1.8rem); font-weight: 900; color: #005454; }
+.ob-barra { height: 0.55rem; border-radius: 99px; background: color-mix(in srgb, #007878 14%, var(--ut-blanco)); overflow: hidden; }
+.ob-barra i { display: block; height: 100%; border-radius: inherit; background: #007878; }
+.ob-tambien { margin: 0; font-size: 0.72rem; color: var(--ut-tinta-3); }
+.ob-busca input { width: 100%; margin: 0.35rem 0 0.1rem; padding: 0.4rem 0.6rem; border: 1px solid var(--ut-filete); border-radius: 8px; font: inherit; font-size: 0.82rem; background: var(--ut-blanco); color: var(--ut-tinta); }
+/* Buscador de obras, colonias y UT (9 dic 2026). */
+.ob-busca label { position: relative; display: block; }
+.ob-busca label svg { position: absolute; left: 0.55rem; top: 50%; transform: translateY(-40%); color: var(--ut-tinta-3); pointer-events: none; }
+.ob-busca input { padding-left: 1.8rem; }
+.ob-busca .ob-busca-res { margin: 0.25rem 0 0.4rem; padding: 0.2rem; list-style: none; border: 1px solid var(--ut-filete); border-radius: 8px; background: var(--ut-blanco); max-height: min(20rem, 42vh); }
+.ob-busca-res button { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.35rem 0.45rem; border: 0; border-radius: 6px; background: none; font: inherit; text-align: left; color: var(--ut-tinta); cursor: pointer; }
+.ob-busca-res button:hover, .ob-busca-res button:focus-visible { background: var(--ut-suave); }
+.ob-busca-res span { display: grid; min-width: 0; }
+.ob-busca-res b { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
+.ob-busca-res small { font-size: 0.7rem; color: var(--ut-tinta-3); }
+.ob-busca-col { flex: none; color: var(--ut-morado); }
+.ob-busca-nada { padding: 0.4rem 0.5rem; font-size: 0.78rem; color: var(--ut-tinta-3); }
+.ob-programas ul { max-height: min(17rem, 34vh); overflow-y: auto; }
+.ob-segmentos { grid-template-columns: repeat(4, 1fr); }
+.ob-segmentos button { font-size: 0.74rem; }
+
+/* Estatus de SICOPS (7 dic 2026): gris planeación, morado proyecto, amarillo obra, verde terminada, azul inaugurada.
+   Seis botones (con «Todas») en dos renglones de tres. */
+.ob-segmentos { grid-template-columns: repeat(3, 1fr); }
+.ob-segmentos button span { display: inline-flex; align-items: center; gap: 0.25rem; }
+.ob-estatus-punto { display: inline-block; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--e); box-shadow: 0 0 0 1.5px var(--ut-blanco); }
+.ob-segmentos button[data-etapa][aria-checked='true'] { background: var(--e); color: #fff; }
+.ob-segmentos button[data-etapa='obra'][aria-checked='true'] { color: #3b2a00; }
+.ob-segmentos button[data-etapa='obra'][aria-checked='true'] small { color: rgb(59 42 0 / 0.75); }
+/* Obras sin estatus de SICOPS (7 dic 2026): a la vista, nunca escondidas. */
+.ob-sin-clasificar { display: flex; gap: 0.4rem; align-items: baseline; margin: 0.35rem 0 0; font-size: 0.78rem; line-height: 1.35; color: #4b5563; }
+.ob-sin-clasificar .ob-estatus-punto { flex: none; background: var(--e); }
+.ob-estatus { display: inline-flex; align-items: center; gap: 0.35rem; }
+.ob-colorpor { display: flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ut-tinta-3); }
+.ob-colorpor span { margin-right: auto; }
+.ob-colorpor button { padding: 0.25rem 0.65rem; border: 1px solid var(--ut-filete); border-radius: 99px; background: var(--ut-blanco); font: inherit; font-size: 0.76rem; letter-spacing: 0; text-transform: none; color: var(--ut-tinta-2); cursor: pointer; }
+.ob-colorpor button[aria-checked='true'] { border-color: var(--ut-morado); background: var(--ut-morado); color: #fff; }
+/* Organización por eje del informe (índice: 1 cuidado … 5 Mundial). */
+.ob-eje-n { display: inline-grid; place-items: center; flex: none; width: 1.3rem; height: 1.3rem; border-radius: 6px; background: var(--c); color: #fff; font-style: normal; font-size: 0.72rem; font-weight: 900; line-height: 1; }
+.ob-filtro-eje + .ob-filtro-eje { margin-top: 0.35rem; }
+.ob-filtro-eje-cab { display: flex; align-items: center; gap: 0.45rem; width: 100%; padding: 0.3rem 0.45rem; border: 1px solid transparent; border-radius: 8px; background: none; font: inherit; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; color: var(--ut-tinta-2); cursor: pointer; }
+.ob-filtro-eje-cab span { flex: 1; min-width: 0; }
+.ob-filtro-eje-cab small { font-weight: 700; letter-spacing: 0; color: var(--ut-tinta-3); font-variant-numeric: tabular-nums; }
+.ob-filtro-eje-cab[aria-pressed='true'] { border-color: color-mix(in srgb, var(--ut-morado) 35%, transparent); background: color-mix(in srgb, var(--ut-morado) 8%, var(--ut-blanco)); color: var(--ut-tinta); }
+.ob-filtro-eje-cab:disabled { opacity: 0.38; cursor: default; }
+@media (hover: hover) { .ob-filtro-eje-cab:not(:disabled):hover { background: var(--ut-suave); } }
+.ob-programas .ob-filtro-eje ul { margin-top: 0.1rem; padding-left: 0.6rem; }
+.ob-programas li button em, .ob-grupo-cab em { flex: none; font-style: normal; font-size: 0.68rem; font-weight: 800; color: var(--ut-tinta-4); font-variant-numeric: tabular-nums; }
+.ob-grupo-cab em { margin-right: 0.4rem; }
+.ob-eje-bloque { display: grid; gap: inherit; }
+.ob-eje-bloque + .ob-eje-bloque { margin-top: 0.6rem; }
+.ob-eje-cab { display: flex; align-items: center; gap: 0.55rem; margin: 0; padding: 0 0.1rem 0.4rem; border-bottom: 3px solid var(--c); font-size: 0.82rem; font-weight: 800; line-height: 1.25; color: var(--ut-tinta); }
+.ob-eje-cab span { flex: 1; min-width: 0; }
+.ob-eje-cab small { display: block; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ut-tinta-4); }
+.ob-eje-cab b { font-variant-numeric: tabular-nums; color: var(--ut-tinta-2); }
+.ob-programas .ob-filtro-eje ul { gap: 0 0.3rem; }
+.ob-programas .ob-filtro-eje li button { padding-block: 0.2rem; }
+.ob-filtro-eje-cab { padding-block: 0.18rem; }
+.ob-filtro-eje + .ob-filtro-eje { margin-top: 0.15rem; }
+
+/* Ficha: información general y alcances de obra (reportes_ps), con las cifras en grande. */
+.ob-kpi-etq { display: block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.25; color: var(--ut-tinta-3); }
+.ob-kpi-cifra { font-size: clamp(1.55rem, 1.75vw, 2.2rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: var(--c-tinta); font-variant-numeric: tabular-nums; }
+.ob-kpi-u { font-size: 0.86rem; font-weight: 700; color: var(--ut-tinta-2); }
+.ob-kpi-heroe { display: grid; gap: 0.15rem; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--ut-blanco); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent), 0 1px 2px color-mix(in srgb, var(--c) 12%, transparent); }
+.ob-kpi-heroe .ob-kpi-cifra { font-size: clamp(2.3rem, 2.8vw, 3.4rem); }
+.ob-kpi-texto { display: grid; gap: 0.3rem; }
+.ob-kpi-texto b { justify-self: start; padding: 0.4rem 0.75rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 16%, var(--ut-blanco)); font-size: clamp(1.05rem, 1.15vw, 1.35rem); font-weight: 800; line-height: 1.25; color: var(--c-tinta); }
+.ob-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; }
+.ob-kpi { display: grid; align-content: start; gap: 0.25rem; padding: 0.65rem 0.75rem; border-radius: 12px; background: var(--ut-blanco); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 18%, transparent); }
+.ob-kpi dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3rem; }
+.ob-alcances-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.ob-alcances-lista li { display: grid; align-content: start; gap: 0.2rem; padding: 0.65rem 0.75rem; border-radius: 12px; background: var(--ut-blanco); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 18%, transparent); }
+.ob-alc-cifra { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3rem; }
+.ob-alc-cifra b { font-size: clamp(1.55rem, 1.75vw, 2.2rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: var(--c-tinta); font-variant-numeric: tabular-nums; }
+.ob-alc-cifra small { font-size: 0.86rem; font-weight: 700; color: var(--ut-tinta-2); }
+.ob-alc-concepto { font-size: 0.86rem; font-weight: 700; line-height: 1.3; color: var(--ut-tinta); }
+.ob-alc-accion { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ut-tinta-4); }
+.ob-ver-mas { margin-top: 0.15rem; justify-self: start; }
+.ob-ver-mas svg { transition: transform 200ms var(--ut-ease); }
+.ob-ver-mas[aria-expanded='true'] svg { transform: rotate(180deg); }
+@media (max-width: 380px) { .ob-kpis, .ob-alcances-lista { grid-template-columns: 1fr; } }
+.ut-bloque .ob-kpis .ob-kpi { align-content: space-between; }
+.ut-bloque .ob-kpis dt.ob-kpi-etq { margin: 0; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.25; color: var(--ut-tinta-3); }
+.ut-bloque .ob-kpis dd { margin: 0; font-size: inherit; }
+.ut-bloque dl.ob-kpis { gap: 0.5rem; padding-top: 0; border-top: 0; }
+
+/* Leyenda: obras sin frente definido (se cuentan, no se ven en el mapa). */
+.ob-sinfrente { display: grid; gap: 0.35rem; padding: 0.55rem 0.7rem; border-radius: 12px; background: color-mix(in srgb, var(--ut-tinta) 5%, var(--ut-blanco)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ut-tinta) 12%, transparent); }
+.ob-sinfrente-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.35rem; margin: 0; font-size: 0.84rem; font-weight: 700; color: var(--ut-tinta); }
+.ob-sinfrente-cab svg { color: var(--ut-tinta-3); }
+.ob-sinfrente-cab b { font-size: 1.05rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.ob-sinfrente-cab small { flex-basis: 100%; font-size: 0.7rem; font-weight: 600; color: var(--ut-tinta-4); }
+.ob-sinfrente ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.25rem 0.5rem; align-items: center; }
+.ob-sinfrente li { display: contents; font-size: 0.78rem; font-weight: 600; color: var(--ut-tinta-2); }
+.ob-sinfrente li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.78rem; font-weight: 600; color: var(--ut-tinta-2); }
+.ob-sinfrente li span i { font-style: normal; font-size: 0.68rem; font-weight: 700; color: var(--ut-tinta-4); margin-left: 0.25rem; }
+.ob-sinfrente li b { font-size: 0.82rem; font-weight: 800; color: var(--ut-tinta); font-variant-numeric: tabular-nums; text-align: right; }
+.ob-sinfrente li small { font-size: 0.7rem; font-weight: 600; color: var(--ut-tinta-4); white-space: nowrap; }
+
+/* Yólotl por UT: la ficha dice a qué polígono pertenece y que los datos son del polígono completo. */
+.ob-pueblo b { font-weight: 800; color: var(--ut-tinta); }
+.ob-del-poligono { margin: -0.15rem 0 0.1rem; padding: 0.3rem 0.6rem; justify-self: start; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, var(--ut-blanco)); font-size: 0.74rem; font-weight: 800; color: var(--c-tinta); }
+
+/* «Otras obras»: ocultas al inicio; el encabezado dice si están visibles. */
+.ob-otras em { margin-left: 0.35rem; font-style: normal; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.02em; text-transform: none; color: var(--ut-morado); }
+.ob-filtro-eje:has(.ob-otras[aria-pressed='false']) ul { opacity: 0.55; }
+
+/* «Otras acciones» a la vista: se avisa que no se suman al marcador. */
+.ob-otras-nota { margin: 0.15rem 0 0; flex-basis: 100%; font-size: 0.74rem; font-weight: 700; color: var(--ut-tinta-3); }
+
+/* Obras por Dirección General (8 nov 2026): barra segmentada + chips que filtran. */
+.ob-dg { display: grid; gap: 0.45rem; margin: 0.35rem 0 0.15rem; }
+.ob-dg-titulo { margin: 0.4rem 0 0; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ut-tinta-3); }
+.ob-dg-barra { display: flex; gap: 2px; height: 8px; border-radius: 99px; overflow: hidden; }
+.ob-dg-barra span { min-width: 4px; transition: opacity 160ms ease; }
+.ob-dg-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.ob-dg-chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 1.9rem; padding: 0 0.65rem; border: 1.5px solid var(--ut-filete); border-radius: 99px;
+  background: var(--ut-blanco); font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--ut-tinta-2); white-space: nowrap;
+}
+.ob-dg-chip i { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex: none; }
+.ob-dg-chip b { font-weight: 900; color: var(--ut-tinta); font-variant-numeric: tabular-nums; }
+.ob-dg-chip small { font-size: 0.7rem; font-weight: 700; color: var(--ut-tinta-4); }
+button.ob-dg-chip { cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, transform 160ms var(--ut-ease); }
+button.ob-dg-chip:active { transform: scale(0.97); }
+button.ob-dg-chip[aria-pressed='true'] { border-color: var(--ut-morado); background: var(--ut-morado); color: #fff; }
+button.ob-dg-chip[aria-pressed='true'] b, button.ob-dg-chip[aria-pressed='true'] small { color: #fff; }
+@media (hover: hover) and (pointer: fine) { button.ob-dg-chip:hover { border-color: var(--ut-morado); } }
+.ob-grupo .ob-dg { padding: 0.1rem 0.25rem 0.5rem; }
+.ob-dg-marca { margin-left: 0.4rem; padding: 0.05rem 0.4rem; border-radius: 99px; font-style: normal; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; background: var(--c); }
+.ob-dg-ficha { display: flex; align-items: center; gap: 0.5rem; margin: 0.35rem 0 0; font-size: 0.9rem; font-weight: 600; color: var(--ut-tinta-2); }
+.ob-dg-ficha em { padding: 0.12rem 0.5rem; border-radius: 99px; font-style: normal; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; background: var(--c); }
+.ob-alcaldia-titulo { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.ob-alcaldia-titulo > div { min-width: 0; }
+.ob-reporte-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; margin-top: 0.15rem; padding: 0 1rem;
+  border: 0; border-radius: 99px; background: var(--ut-morado); color: #fff; font: inherit; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 6px 14px -8px rgb(77 31 94 / 0.7); transition: background-color 150ms ease, transform 160ms var(--ut-ease);
+}
+.ob-reporte-btn:active { transform: scale(0.97); }
+.ob-reporte-btn:disabled { opacity: 0.7; cursor: progress; }
+@media (hover: hover) and (pointer: fine) { .ob-reporte-btn:hover { background: var(--ut-morado-hondo); } }
+
+.ob-reporte-btn-borde { min-height: 2.2rem; padding: 0 0.85rem; font-size: 0.82rem; }
+
+/* «Crear reporte» (9 nov 2026): botón claro junto al de la ficha rápida. */
+.ob-crear-btn { background: #fff; color: var(--ut-morado); box-shadow: inset 0 0 0 1.5px var(--ut-morado); }
+@media (hover: hover) and (pointer: fine) { .ob-crear-btn:hover { background: var(--ut-suave); } }
+.ob-alcaldia-reportes { flex: none; display: grid; justify-items: end; gap: 0.35rem; }
+/* Desplegable de colonias de la alcaldía (9 dic 2026), debajo de los botones de reporte. */
+.ob-elegir-colonia { flex: none; width: 12rem; max-width: 100%; }
+.ob-crear-ficha { margin-top: 0.6rem; }
+
+/* Confirmación antes de la ficha rápida: con qué filtros sale el PDF. */
+.ob-confirmar-fondo { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: rgb(38 16 48 / 0.45); backdrop-filter: blur(3px); }
+.ob-confirmar { display: flex; flex-direction: column; width: min(560px, 100%); max-height: min(88vh, 760px); padding: 1.1rem 1.25rem 1rem; border-radius: 18px; background: #fffdff; box-shadow: 0 24px 60px -20px rgb(38 16 48 / 0.55); font-family: Roboto, system-ui, sans-serif; color: var(--ut-tinta); }
+.ob-confirmar > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.ob-confirmar h2 { margin: 0.1rem 0 0; font-size: 1.3rem; font-weight: 900; letter-spacing: -0.01em; color: var(--ut-morado); }
+.ob-confirmar-datos { display: grid; gap: 0.1rem; margin: 0.8rem 0 0.4rem; }
+.ob-confirmar-datos > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.6rem; padding: 0.45rem 0; border-bottom: 1px solid var(--ut-filete); }
+.ob-confirmar-datos dt { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ut-tinta-3); padding-top: 0.12rem; }
+.ob-confirmar-datos dd { margin: 0; font-size: 0.92rem; line-height: 1.35; }
+.ob-confirmar-vacio { margin: 0; padding: 0.7rem; border-radius: 12px; background: #fff7e6; color: #8a5a00; font-size: 0.86rem; }
+.ob-confirmar-nota { margin: 0.5rem 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--ut-tinta-3); }
+.ob-confirmar > footer { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.9rem; }
+.ob-confirmar > footer .ut-btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.6rem; }
+.ob-confirmar > footer .ut-btn:disabled { opacity: 0.6; cursor: progress; }
+.ob-confirmar-intro { margin: 0.7rem 0 0; font-size: 0.9rem; line-height: 1.45; color: var(--ut-tinta-2); }
+
+/* Filtros de estatus y año dentro de la alcaldía (los mismos botones que en la Ciudad). */
+.ob-filtros-alcaldia { margin: 0.6rem 0 0.2rem; }
+.ob-filtro-prog { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--ut-tinta-2); }
+
+/* Vista de alcaldía: el resumen (total, estatus, años y Direcciones Generales) va en su recuadro
+   y la lista de obras empieza con su propio encabezado, para que se vea dónde termina uno y empieza la otra. */
+.ob-alcaldia-resumen { display: grid; gap: 0.55rem; margin-top: 0.7rem; padding: 0.75rem 0.8rem 0.85rem; border-radius: 16px; background: color-mix(in srgb, var(--ut-suave) 45%, #fff); box-shadow: inset 0 0 0 1.5px var(--ut-filete), 0 10px 22px -18px rgb(53 18 66 / 0.5); }
+.ob-alcaldia-resumen .ut-cuenta { margin: 0; }
+.ob-alcaldia-resumen .ob-filtros-alcaldia { margin: 0; }
+.ob-alcaldia-resumen .ob-segmentos { background: #fff; box-shadow: inset 0 0 0 1px var(--ut-filete); }
+.ob-alcaldia-resumen .ob-dg { margin: 0; }
+.ob-lista-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin: 0.35rem 0 0; padding: 0 0.1rem 0.45rem; border-bottom: 3px solid var(--ut-morado); font-size: 0.8rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ut-morado); }
+.ob-lista-titulo b { font-size: 1rem; letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--ut-tinta); }
+.ob-alcaldia-resumen { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.ob-alcaldia-resumen > *, .ob-alcaldia-resumen .ob-filtros-alcaldia > * { min-width: 0; }
+.ob-alcaldia-resumen .ob-segmentos button { min-width: 0; padding: 0.4rem 0.1rem; font-size: 0.7rem; }
+.ob-alcaldia-resumen .ob-anios button { min-width: 0; font-size: 0.78rem; }
+/* En la tarjeta de alcaldía los estatus van en dos renglones de tres. */
+.ob-alcaldia-resumen .ob-segmentos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ob-alcaldia-resumen .ob-segmentos button { padding: 0.4rem 0.2rem; font-size: 0.76rem; }
+
+/* Vista de alcaldía como la maqueta del 9 nov 2026: encabezado como el de la Ciudad, total en su banner,
+   estatus en un renglón y, en la fila de los años, la lista para cambiar de alcaldía. Sin el recuadro anterior. */
+.ob-alcaldia-cab { display: grid; gap: 0.55rem; justify-items: start; }
+.ob-alcaldia-cab > * { margin: 0; }
+.ob-alcaldia-logo { width: clamp(10rem, 11vw, 13rem); height: auto; }
+.ob-alcaldia-cab > .ut-antetitulo { font-size: 0.66rem; letter-spacing: 0.14em; }
+.ob-alcaldia-volver { justify-self: start; }
+.ob-alcaldia-obras { font-size: clamp(1.35rem, 1.5vw, 1.7rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.01em; color: var(--ut-tinta); }
+.ob-alcaldia-obras span { display: block; font-size: 0.62em; font-weight: 700; letter-spacing: 0.04em; color: var(--ut-morado); }
+.ob-alcaldia-cab .ob-alcaldia-titulo { justify-self: stretch; align-items: center; }
+.ob-alcaldia-cab .ob-alcaldia-titulo .ut-titulo { font-size: clamp(1.5rem, 1.9vw, 2.2rem); }
+.ob-alcaldia-resumen { justify-self: stretch; margin-top: 0.15rem; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.ob-alcaldia-resumen .ob-totales .ut-explorador-cobertura { font-size: 0.86rem; }
+.ob-alcaldia-resumen .ob-segmentos { grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--ut-suave); box-shadow: none; }
+.ob-alcaldia-resumen .ob-segmentos button { grid-column: auto; padding: 0.4rem 0.1rem; font-size: 0.7rem; letter-spacing: -0.01em; }
+.ob-alcaldia-resumen .ob-segmentos button span { white-space: nowrap; gap: 0.15rem; }
+.ob-alcaldia-resumen .ob-segmentos .ob-estatus-punto { width: 0.45rem; height: 0.45rem; }
+.ob-alcaldia-resumen .ob-anios { flex-wrap: nowrap; }
+.ob-alcaldia-resumen .ob-anios button { padding: 0.35rem 0.2rem; }
+.ob-alcaldia-cambiar { position: relative; flex: 1.7; display: flex; align-items: center; min-width: 0; }
+.ob-alcaldia-cambiar select { width: 100%; min-width: 0; padding: 0.35rem 1.6rem 0.35rem 0.7rem; border: 1px solid var(--ut-morado); border-radius: 99px; background: #fff; font: inherit; font-size: 0.78rem; font-weight: 800; color: var(--ut-morado); text-overflow: ellipsis; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.ob-alcaldia-cambiar svg { position: absolute; right: 0.55rem; pointer-events: none; color: var(--ut-morado); }
+.ob-alcaldia-cambiar { flex: 2.4; }
+.ob-alcaldia-resumen .ob-anios { gap: 0.3rem; }
+.ob-alcaldia-resumen .ob-anios button { flex: 1; font-size: 0.76rem; }
+/* Inicio (Ciudad): «2,346 obras en la Ciudad de México» (todo con la letra de «obras») y, a un lado,
+   la lista para entrar a una alcaldía; en pantallas angostas la lista baja a su propio renglón. */
+.ob-ciudad .ob-anios { gap: 0.35rem; }
+.ob-totales-ciudad { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.9rem; }
+.ob-totales-ciudad .ut-explorador-total { flex: 1 1 15rem; align-items: center; gap: 0.6rem; min-width: 0; }
+.ob-totales-ciudad .ut-explorador-total span { line-height: 1.1; }
+.ob-totales-ciudad .ut-explorador-total span i { font-style: normal; white-space: nowrap; }
+.ob-totales-ciudad .ob-alcaldia-cambiar { flex: 0 1 11.5rem; }
+.ob-totales-ciudad .ob-alcaldia-cambiar select { padding: 0.5rem 2rem 0.5rem 0.85rem; border-width: 1.5px; font-size: 0.86rem; }
+.ob-totales-ciudad .ob-alcaldia-cambiar select:hover, .ob-totales-ciudad .ob-alcaldia-cambiar select:focus-visible { background: var(--ut-suave); }
+.ob-totales-ciudad .ob-alcaldia-cambiar svg { right: 0.7rem; }
+.ob-totales-ciudad .ob-otras-nota { flex-basis: 100%; margin: 0; }
+@media (max-width: 700px) { .ob-totales-ciudad .ob-alcaldia-cambiar { flex: 1 1 100%; } }
+
+/* Alcaldía: total y estatus en una sola tarjeta (pedido del 9 nov 2026). */
+.ob-total-estatus { display: grid; gap: 0.35rem; padding: 0.15rem 0.25rem 0.25rem; border-radius: 14px; background: var(--ut-suave); }
+.ob-total-estatus .ob-totales { padding: 0.55rem 0.6rem 0.2rem; background: none; }
+.ob-alcaldia-resumen .ob-total-estatus .ob-segmentos { background: none; padding: 0; }
+/* Icono (pin) del programa en las listas del panel (10 nov 2026). */
+.ob-muestra-icono { flex: none; display: inline-block; width: auto; height: 1.15rem; vertical-align: middle; }
+.ob-muestra-espera { width: 1.02rem; }
+
+/* ══ Vista de administrador /OBRAS/admin/ (11 nov 2026): inicio de sesión y franja de sesión ══ */
+.ob-acceso {
+  position: fixed; inset: 0; overflow-y: auto; display: grid; place-items: center; padding: 24px 16px;
+  background: radial-gradient(120% 80% at 50% 0%, #f3ebf6 0%, var(--ut-papel) 60%);
+  font-family: Roboto, system-ui, sans-serif; color: var(--ut-tinta);
+}
+.ob-acceso-revisando { margin: 0; font-size: 0.95rem; color: var(--ut-tinta-3); }
+.ob-acceso-tarjeta {
+  position: relative; display: flex; flex-direction: column; gap: 0.9rem; width: min(400px, 100%); padding: 1.75rem 1.75rem 2.4rem;
+  overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgb(38 16 48 / 0.06), 0 24px 60px -24px rgb(38 16 48 / 0.35);
+}
+.ob-acceso-tarjeta::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: url('../assets/franja-interior.webp') repeat-x left bottom / auto 100%; }
+.ob-acceso-tarjeta header { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.4rem; }
+.ob-acceso-tarjeta header img { width: auto; height: 42px; align-self: flex-start; margin-bottom: 0.7rem; }
+.ob-acceso-tarjeta header .ut-antetitulo { font-size: 0.68rem; }
+.ob-acceso-tarjeta h1 { margin: 0; font-size: 1.75rem; font-weight: 900; line-height: 1.1; color: var(--ut-morado); }
+.ob-acceso-tarjeta h1 span { font-weight: 500; color: var(--ut-tinta-3); }
+.ob-acceso-sub { display: flex; align-items: center; gap: 0.35rem; margin: 0.35rem 0 0; font-size: 0.86rem; font-weight: 600; color: var(--ut-tinta-2); }
+.ob-acceso-sub svg { flex: none; color: var(--ut-morado); }
+.ob-acceso-campo { display: flex; flex-direction: column; gap: 0.35rem; }
+.ob-acceso-campo > span:first-child { font-size: 0.82rem; font-weight: 700; color: var(--ut-tinta-2); }
+.ob-acceso-campo input {
+  width: 100%; min-height: 2.9rem; padding: 0 0.85rem; border: 1.5px solid #d8cde0; border-radius: 12px; background: #fff;
+  font: inherit; font-size: 1rem; color: var(--ut-tinta); transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.ob-acceso-campo input:focus { outline: none; border-color: var(--ut-morado); box-shadow: 0 0 0 3px rgb(103 44 123 / 0.18); }
+.ob-acceso-campo input[aria-invalid='true'] { border-color: #c0392b; }
+.ob-acceso-campo input:disabled { background: #faf8fb; color: var(--ut-tinta-3); }
+/* Usuario elegido de una lista (26 nov 2026): mismo aspecto que los campos, con su flecha. */
+.ob-acceso-campo select {
+  width: 100%; min-height: 2.9rem; padding: 0 2.4rem 0 0.85rem; border: 1.5px solid #d8cde0; border-radius: 12px; font: inherit; font-size: 1rem; color: var(--ut-tinta); cursor: pointer;
+  appearance: none; -webkit-appearance: none; transition: border-color 150ms ease, box-shadow 150ms ease;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23672c7b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.85rem center;
+}
+.ob-acceso-campo select:focus { outline: none; border-color: var(--ut-morado); box-shadow: 0 0 0 3px rgb(103 44 123 / 0.18); }
+.ob-acceso-campo select[aria-invalid='true'] { border-color: #c0392b; }
+.ob-acceso-campo select:disabled { background-color: #faf8fb; color: var(--ut-tinta-3); cursor: default; }
+.ob-acceso-clave { position: relative; display: block; }
+.ob-acceso-clave input { padding-right: 3rem; }
+.ob-acceso-clave button {
+  position: absolute; top: 50%; right: 0.3rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; transform: translateY(-50%);
+  border: 0; border-radius: 10px; background: none; color: var(--ut-tinta-3); cursor: pointer;
+}
+.ob-acceso-clave button:focus-visible { outline: 3px solid var(--ut-magenta); outline-offset: 0; }
+@media (hover: hover) and (pointer: fine) { .ob-acceso-clave button:hover { color: var(--ut-morado); background: #f5eff8; } }
+.ob-acceso-aviso { margin: -0.4rem 0 0; font-size: 0.8rem; font-weight: 600; color: #8a5a00; }
+.ob-acceso-error { margin: 0; padding: 0.6rem 0.75rem; border-radius: 10px; background: #fdecea; color: #a1281b; font-size: 0.86rem; font-weight: 600; }
+.ob-acceso-error:empty { display: none; }
+.ob-acceso-entrar { width: 100%; min-height: 3rem; margin-top: 0.3rem; font-size: 1rem; }
+.ob-acceso-entrar:disabled { opacity: 0.65; cursor: progress; }
+.ob-acceso-publico { align-self: center; font-size: 0.84rem; font-weight: 600; color: var(--ut-morado); text-underline-offset: 3px; }
+.ob-acceso :focus-visible { outline: 3px solid var(--ut-magenta); outline-offset: 2px; }
+
+.ob-admin-barra {
+  position: fixed; z-index: 40; left: 50%; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 24px); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.35rem 0.3rem 0.8rem; border-radius: 99px;
+  background: rgb(29 20 36 / 0.88); color: #fff; font-size: 0.8rem; white-space: nowrap; box-shadow: 0 6px 20px -8px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(6px);
+}
+.ob-admin-barra > svg { flex: none; color: #d9b8e6; }
+.ob-admin-barra b { font-weight: 700; }
+.ob-admin-barra button {
+  display: inline-flex; align-items: center; gap: 0.3rem; min-height: 1.9rem; padding: 0 0.7rem; border: 0; border-radius: 99px;
+  background: rgb(255 255 255 / 0.14); color: #fff; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .ob-admin-barra button:hover { background: rgb(255 255 255 / 0.26); } }
+.ob-abriendo { margin: 0; padding: 0.8rem 1.2rem; border-radius: 99px; background: #fff; font-weight: 700; color: var(--ut-morado); }
+/* Teléfono: el panel va abajo, así que la franja sube a la esquina libre del mapa y se queda solo con el escudo y «Cerrar sesión». */
+@media (max-width: 700px) {
+  .ob-admin-barra { top: max(12px, env(safe-area-inset-top)); bottom: auto; left: 12px; transform: none; padding-left: 0.6rem; }
+  .ob-admin-barra > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Obra elegida con icono (12 nov 2026): su pin, más grande y al frente, apuntando a la obra; sin el punto encima.
+   La sombra de abajo pulsa para ubicar el sitio exacto. */
+.ut-elegida-pin { width: 3.3rem; height: 3.72rem; }
+.ut-elegida-pin img {
+  position: relative; display: block; width: 100%; height: 100%;
+  /* Filete blanco alrededor (resalta sobre el satélite) y sombra suave. */
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 6px rgb(29 11 36 / 0.5));
+  transform-origin: 50% 100%; animation: ut-pin-entra 340ms var(--ut-ease) both;
+}
+.ut-elegida-pin img:not([src]) { visibility: hidden; }
+.ut-elegida-pin .ut-elegida-halo { inset: auto; left: 50%; bottom: -0.42rem; width: 2.6rem; height: 0.84rem; margin-left: -1.3rem; border-radius: 50%; }
+.ut-elegida-pin .ut-elegida-punto { inset: auto; left: 50%; bottom: 0; width: 1.4rem; height: 1.4rem; margin-left: -0.7rem; }
+.ut-elegida-pin span { top: 40%; left: calc(100% + 0.35rem); }
+@keyframes ut-pin-entra { from { transform: translateY(-8px) scale(0.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ut-elegida-pin img { animation: none; } }

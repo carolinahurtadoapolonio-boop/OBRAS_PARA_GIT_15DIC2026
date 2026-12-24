@@ -1,0 +1,21 @@
+# Dependencias y compilados
+node_modules/
+dist/
+server/dist/
+
+# Credenciales: nunca se suben (usar los .example)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Respaldos y datos de trabajo
+*.respaldo.json
+*.bak*
+*.zip
+.copia_obras.json
+
+# Sistema
+.DS_Store

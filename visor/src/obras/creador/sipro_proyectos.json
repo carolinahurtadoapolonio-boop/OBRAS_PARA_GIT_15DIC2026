@@ -1,0 +1,658 @@
+{
+ "nota": "Proyectos ACTIVOS de SIPRO (UTOPÍAS y Casa de las 3Rs) con pareja en el visor. «seguras» salen «En proyecto» en Crear reporte si la base las tiene Sin iniciar. «porConfirmar» NO se aplican hasta que el área las confirme (pasarlas a «seguras»).",
+ "corte": "2026-11-30",
+ "seguras": [
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_CAMPO_TANQUE_TORRES_POTRERO",
+   "idSipro": 7,
+   "proyecto": "TORRES DE POTRERO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.7
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_PARQUE_JALALPA_TEPITO",
+   "idSipro": 8,
+   "proyecto": "JALALPA TEPITO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 24.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CONSTRUCCION_UTOPIAS_CABLEBUS_SAN_BARTOLO_AMEYALCO",
+   "idSipro": 9,
+   "proyecto": "SAN BARTOLO AMEYALCO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 9.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CONSTRUCCION_UTOPIAS_DEPORTIVO_RENOVACION",
+   "idSipro": 10,
+   "proyecto": "RENOVACION NACIONAL",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 17.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CONSTRUCCION_UTOPIAS_DEPORTIVO_REYNOSAAZCAPOTZALCO",
+   "idSipro": 11,
+   "proyecto": "DEPORTIVO REYNOSA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 7.7
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CONSTRUCCION_UTOPIAS_ALAMEDA_ORIENTE",
+   "idSipro": 14,
+   "proyecto": "ALAMEDA ORIENTE",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 21.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CONSTRUCCION_UTOPIAS_PREDIO_SAN_PABLO_OZTOTEPEC",
+   "idSipro": 15,
+   "proyecto": "SAN PABLO OZTOTEPEC",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CONSTRUCCION_UTOPIAS_PARQUE_ECOLOGICO_CORRALES",
+   "idSipro": 17,
+   "proyecto": "CORRALES",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 4.0
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_VILLA_CORTES_NORTE",
+   "idSipro": 19,
+   "proyecto": "VILLA DE CORTES",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 4.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CONSTRUCCION_UTOPIAS_MODULO_1_RTP_HUIZACHITO",
+   "idSipro": 20,
+   "proyecto": "RTP HUIZACHITO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 1.7
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_TEPITO",
+   "idSipro": 22,
+   "proyecto": "TEPITO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 14.7
+  },
+  {
+   "clave": "PLATSOBSE_DGPEST_CONSTRUCCION_UTOPIAS_PARQUE_AHUALAPA",
+   "idSipro": 23,
+   "proyecto": "AHUALAPA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.3
+  },
+  {
+   "clave": "PLATSOBSE_DGPEST_CONSTRUCCION_UTOPIAS_CENTRO_EDUCACION_AMBIENTAL_ACUEXCOMATL",
+   "idSipro": 24,
+   "proyecto": "ACUEXCOMATL",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 12.7
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CONSTRUCCION_UTOPIAS_DEPORTIVO_OCEANIA",
+   "idSipro": 25,
+   "proyecto": "OCEANIA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 8.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CONSTRUCCION_UTOPIAS_WALMART_SAN_PEDRO_MARTIR",
+   "idSipro": 26,
+   "proyecto": "WAL MART SAN PEDRO MARTIR",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CONSTRUCCION_UTOPIAS_DEPORTIVO_INDEPENDENCIA",
+   "idSipro": 27,
+   "proyecto": "DEPORTIVO INDEPENDENCIA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 16.7
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_PUENTE_PIEDRA",
+   "idSipro": 28,
+   "proyecto": "PUENTE DE PIEDRA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 18.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CONSTRUCCION_UTOPIAS_INVI_ZAPOTITLAN",
+   "idSipro": 29,
+   "proyecto": "INVI ZAPOTITLAN",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 8.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CONSTRUCCION_UTOPIAS_CALABACITAS",
+   "idSipro": 30,
+   "proyecto": "CALABACITAS",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.3
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_DIF_SAN_JUAN_IXTAYOPAN",
+   "idSipro": 31,
+   "proyecto": "DIF SAN JUAN IXTAYOPAN",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 16.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CONSTRUCCION_UTOPIAS_DEPOSITO_VEHICULAR_PIRANA",
+   "idSipro": 32,
+   "proyecto": "PIRAÑA/FUERZA ZORROS",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 2.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CONSTRUCCION_UTOPIAS_DEPOSITO_VEHICULAR_SAN_JOAQUIN",
+   "idSipro": 35,
+   "proyecto": "DEPOSITO SAN JOAQUIN",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 9.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CONSTRUCCION_UTOPIAS_DEPORTIVO_SANTA_MARTHA",
+   "idSipro": 36,
+   "proyecto": "SANTA MARTHA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 11.7
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CONSTRUCCION_UTOPIAS_CALLE_4",
+   "idSipro": 37,
+   "proyecto": "CALLE 4",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 17.0
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CONSTRUCCION_UTOPIAS_FARO_IZTACALCO",
+   "idSipro": 38,
+   "proyecto": "FARO IZTACALCO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 11.7
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CONSTRUCCION_UTOPIAS_CETRAM_SANTA_ANITA",
+   "idSipro": 39,
+   "proyecto": "SANTA ANITA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 11.0
+  },
+  {
+   "clave": "PLATSOBSE_DGPEST_CONSTRUCCION_UTOPIAS_DEPORTIVO_CARMEN_SERDAN",
+   "idSipro": 41,
+   "proyecto": "CARMEN SERDAN",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 16.0
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_CENTRO_SCOP",
+   "idSipro": 46,
+   "proyecto": "SCOP",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 12.3
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_DEPORTIVO_CONCHITA",
+   "idSipro": 48,
+   "proyecto": "LA CONCHITA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 26.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CASA_3RS_EULALIA_GUZMAN",
+   "idSipro": 50,
+   "proyecto": "EULALIA GUZMAN",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 27.7
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CASA_3RS_VILLA_MUJERES",
+   "idSipro": 51,
+   "proyecto": "VILLA MUJERES",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 8.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CASA_3RS_XOCHINAHUAC",
+   "idSipro": 53,
+   "proyecto": "XOCHINAHUAC",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 11.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CASA_3RS_PARQUE_AZCATL_PAQUIC",
+   "idSipro": 55,
+   "proyecto": "PARQUE AZCATL PAQUIC",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CASA_3RS_DEPORTIVO_NICOLAS_BRAVO",
+   "idSipro": 56,
+   "proyecto": "DEPORTIVO NICOLAS BRAVO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.3
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CASA_3RS_DIF_MATIAS_ROMERO",
+   "idSipro": 57,
+   "proyecto": "DIF MATIAS ROMERO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 2.7
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CASA_3RS_DEPORTIVO_VIVERO_CUAUTEPEC",
+   "idSipro": 58,
+   "proyecto": "DEPORTIVO VIVERO CUAUTEPEC",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.0
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_PREDIO_HUECAMPOL",
+   "idSipro": 59,
+   "proyecto": "PREDIO HUECAMPOL",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.7
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_PREDIO_DE_WALMART_SANTA_MARIA_AZTAHUACAN",
+   "idSipro": 60,
+   "proyecto": "WALMART SANTA MARIA AZTAHUACAN",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_UTOPIA_MEYEHUALCO",
+   "idSipro": 61,
+   "proyecto": "UTOPIA MEYEHUALCO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 18.0
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CASA_3RS_UTOPIA_ATZINTLI",
+   "idSipro": 62,
+   "proyecto": "UTOPIA ATZINTLI",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 10.0
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CASA_3RS_UTOPIA_OLLINI",
+   "idSipro": 63,
+   "proyecto": "UTOPIA OLLINI",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 16.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CASA_3RS_UTOPIA_PAPALOTL",
+   "idSipro": 64,
+   "proyecto": "UTOPIA PAPALOTL",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 16.3
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_UTOPIA_TEZONTLI",
+   "idSipro": 65,
+   "proyecto": "UTOPIA TEZONTLI",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 12.0
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_UTOPIA_ACULCO",
+   "idSipro": 66,
+   "proyecto": "UTOPIA ACULCO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 12.3
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_SAN_ANDRES_TETEPILCO",
+   "idSipro": 67,
+   "proyecto": "SAN ANDRES TETEPILCO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_CANANEA",
+   "idSipro": 68,
+   "proyecto": "CANANEA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 9.7
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_BOSQUE_DE_NATIVITAS",
+   "idSipro": 70,
+   "proyecto": "BOSQUE DE NATIVITAS",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 1.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CASA_3RS_CAMPO_XOCHITL",
+   "idSipro": 71,
+   "proyecto": "CAMPO XOCHITL",
+   "estatus": "Activo",
+   "fase": "Factibilidad",
+   "avance": 30.0
+  },
+  {
+   "clave": "PLATSOBSE_DGPEST_CASA_3RS_CENTRO_DE_BARRIO_EN_SAN_GREGORIO",
+   "idSipro": 73,
+   "proyecto": "CENTRO DE BARRIO SAN GREGORIO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CASA_3RS_CULTURA_MAYA",
+   "idSipro": 74,
+   "proyecto": "CULTURA MAYA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.7
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_DEPOSITO_TRONCOSO",
+   "idSipro": 76,
+   "proyecto": "DEPOSITO TRONCOSO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.3
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CASA_3RS_DIF_CENTRO_FAMILIAR_NO_17_JOSE_MARIA_DIAZ_ORDAZ",
+   "idSipro": 77,
+   "proyecto": "DIF CENTRO FAMILIAR 17",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 12.7
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CASA_3RS_ESTACION_OASIS",
+   "idSipro": 78,
+   "proyecto": "ESTACION OASIS",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 1.7
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_INSTITUTO_DE_DISCAPACIDAD_DE_LA_CIUDAD_DE_MEXICO",
+   "idSipro": 79,
+   "proyecto": "INDISCAPACIDAD",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 1.0
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CASA_3RS_MIXQUIC_ATRAS_CENTRO_DE_SALUD",
+   "idSipro": 80,
+   "proyecto": "MIXQUIC CENTRO DE SALUD",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CASA_3RS_MODULO_DEPORTIVO_CALLE_2",
+   "idSipro": 81,
+   "proyecto": "MODULO DEPORTIVO CALLE DOS",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CASA_3RS_PILARES_HIGUERA",
+   "idSipro": 82,
+   "proyecto": "PILARES HIGUERA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 5.3
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CASA_3RS_PILARES_LA_ARANA",
+   "idSipro": 83,
+   "proyecto": "PILARES LA ARAÑA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 5.3
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_PLUTARCO_ELIAS_CALLES",
+   "idSipro": 84,
+   "proyecto": "PLUTARCO ELIAS CALLES",
+   "estatus": "Activo",
+   "fase": "Factibilidad",
+   "avance": 12.5
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CASA_3RS_POLICLINICA_VASCO_DE_QUIROGA",
+   "idSipro": 85,
+   "proyecto": "POLICLINICA VASCO DE QUIROGA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 2.7
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CASA_3RS_PUEBLO_LOS_REYES_COYOACAN_PREDIO_INVI",
+   "idSipro": 87,
+   "proyecto": "PREDIO INVI LOS REYES",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  },
+  {
+   "clave": "PLATSOBSE_DGPEST_CASA_3RS_SAN_BARTOLOME_XICOMULCO",
+   "idSipro": 88,
+   "proyecto": "SAN BARTOLOME XICOMULCO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 10.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CASA_3RS_SAN_MIGUEL_AJUSCO",
+   "idSipro": 90,
+   "proyecto": "SAN MIGUEL AJUSCO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CASA_3RS_PREDIO_HOME_DEPOT_HUIPULCO",
+   "idSipro": 103,
+   "proyecto": "THE HOME DEPOT . PUEBLO HUIPULCO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CONSTRUCCION_UTOPIAS_ESCUELA_UTOPIAS",
+   "idSipro": 106,
+   "proyecto": "ESCUELA DE UTOPIAS",
+   "estatus": "Activo",
+   "fase": "Factibilidad",
+   "avance": 25.0
+  }
+ ],
+ "porConfirmar": [
+  {
+   "clave": "PLATSOBSE_DGSUS_CONSTRUCCION_UTOPIAS_MERCED_2000",
+   "idSipro": 13,
+   "proyecto": "MERCED 2000",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 19.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CONSTRUCCION_UTOPIAS_CAMPOS_CFE",
+   "idSipro": 16,
+   "proyecto": "CAMPOS CFE",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 18.3
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CONSTRUCCION_UTOPIAS_CENTRAL_ABASTO",
+   "idSipro": 18,
+   "proyecto": "CENTRAL DE ABASTO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 14.3
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_UTOPIA_INFANCIAS",
+   "idSipro": 21,
+   "proyecto": "INFANCIAS SEGUNDA ETAPA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 21.7
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_CAMELLON_AV_EDUARDO_MOLINA",
+   "idSipro": 40,
+   "proyecto": "HEBERTO CASTILLO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 13.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CONSTRUCCION_UTOPIAS_TLAXCOAQUE",
+   "idSipro": 42,
+   "proyecto": "TLALLIPAN/ERUM/PASAJES UTOPICOS",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 14.7
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CONSTRUCCION_UTOPIAS_TESORERIA",
+   "idSipro": 43,
+   "proyecto": "TESORERIA CUAHTEMOC",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 1.7
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_CHEROKEES",
+   "idSipro": 45,
+   "proyecto": "CHEROKEES",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 28.0
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CONSTRUCCION_UTOPIAS_PREDIO_INVI",
+   "idSipro": 47,
+   "proyecto": "PREDIO INVI",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 10.0
+  },
+  {
+   "clave": "PLATSOBSE_DGOIV_CASA_3RS_PREDIO_ENFRENTE_DE_UTOPIA_TEOTONGO",
+   "idSipro": 52,
+   "proyecto": "ENFRENTE DE UTOPIA TEOTONGO",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 3.3
+  },
+  {
+   "clave": "PLATSOBSE_DGCOP_CASA_3RS_CIRCULO_ROSA_LAVADEROS",
+   "idSipro": 69,
+   "proyecto": "CIRCULO ROSA LAVADEROS",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 2.3
+  },
+  {
+   "clave": "PLATSOBSE_DGOT_CASA_3RS_CANTERA",
+   "idSipro": 72,
+   "proyecto": "CANTERA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 8.3
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CASA_3RS_DEPORTIVO_MOCTEZUMA",
+   "idSipro": 75,
+   "proyecto": "DEPORTIVO MOCTEZUMA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 1.0
+  },
+  {
+   "clave": "PLATSOBSE_DGSUS_CONSTRUCCION_UTOPIAS_ALBERGUE_CORUNA",
+   "idSipro": 110,
+   "proyecto": "ALBERGUE CORUÑA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  },
+  {
+   "clave": "PLATSOBSE_DGPEST_CONSTRUCCION_UTOPIAS_PLAZA_GALERIAS_COAPA_ALAMEDA_SUR",
+   "idSipro": 111,
+   "proyecto": "COAPA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  },
+  {
+   "clave": "PLATSOBSE_DGPEST_CASA_3RS_SAN_FRANCISCO_VERIFICAR_LA_POLIGONAL",
+   "idSipro": 115,
+   "proyecto": "SAN FRANCISCO TECOXPA",
+   "estatus": "Activo",
+   "fase": "Anteproyecto",
+   "avance": 0.0
+  }
+ ],
+ "corteAvance": "2026-12-07 16:50",
+ "notaAvance": "avance = avance_proyecto de SIPRO (tarjeta del Panorama, un decimal, sin los redondeos intermedios). Es avance del PROYECTO, no avance físico de la obra."
+}

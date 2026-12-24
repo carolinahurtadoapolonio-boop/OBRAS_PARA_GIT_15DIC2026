@@ -1,0 +1,101 @@
+/* =========================================================================
+   IDENTIDAD DEL 2° INFORME DE GOBIERNO · SECRETARÍA DE OBRAS Y SERVICIOS
+   Fuente: «PROPUESTA INFORME 2026v25R.pdf» (InDesign, 1 oct 2026).
+   Colores medidos en el documento; tipografía Roboto (Black en títulos y
+   cifras, Bold/Medium en rótulos, Regular en texto). Ver docs/identidad-informe.md
+   Los nombres --cdmx-guinda / --cdmx-dorado se conservan por compatibilidad:
+   hoy valen el morado y el lila del Informe.
+   ========================================================================= */
+
+:root {
+  /* 1. Colores institucionales del Informe ------------------------------- */
+  --informe-morado: #672c7b; /* títulos, plecas, cifra principal */
+  --informe-morado-medio: #7d2e84;
+  --informe-lila: #815892; /* pleca superior de página */
+  --informe-lila-medio: #8d4893; /* folios y filetes */
+  --informe-lila-claro: #a87aa4;
+  --informe-magenta: #d83089; /* «2025 • CIUDAD DE MÉXICO • 2026» */
+  --informe-rosa: #f5aeb9; /* fondos de mapas y tablas */
+  --informe-rojo: #e50b4c; /* «SECRETARÍA DE OBRAS Y SERVICIOS» en portada */
+
+  --cdmx-guinda: var(--informe-morado);
+  --cdmx-primary: var(--informe-morado);
+  --cdmx-primary-hover: var(--informe-morado-medio);
+  --cdmx-primary-active: #54246a;
+  --cdmx-guinda-dark: #4d1f5e;
+  --cdmx-primary-dark: #4d1f5e;
+  --cdmx-dorado: var(--informe-lila-medio);
+  --cdmx-secondary: var(--informe-lila-medio);
+  --cdmx-secondary-hover: var(--informe-lila-claro);
+  --cdmx-dorado-light: var(--informe-rosa);
+  --cdmx-accent-01: var(--informe-rosa);
+  --cdmx-verde: #228a37;
+  --cdmx-verde-dark: #09602d;
+  --cdmx-accent-02: #228a37;
+  --cdmx-gris-institucional: #98989a;
+
+  /* Logotipo del Gobierno de la Ciudad de México (no cambia) */
+  --gobierno-guinda: #9f2241;
+  --gobierno-dorado: #bc955c;
+
+  /* 2. Un color por capítulo (portadillas e índice del Informe) ----------- */
+  --eje-1: #672c7b;
+  --eje-1-suave: #815892;
+  --eje-2: #b82350;
+  --eje-2-suave: #c5578e;
+  --eje-3: #3e6777;
+  --eje-3-suave: #007595;
+  --eje-4: #459c35;
+  --eje-4-suave: #8dbe2d;
+  --eje-5: #c14118;
+  --eje-5-suave: #f3900e;
+  --eje-6: #0095c2;
+  --eje-6-suave: #3fb6e5;
+  --eje-7: #009081;
+  --eje-7-suave: #0eac98;
+
+  /* 3. Superficies: página blanca, con un punto de violeta ---------------- */
+  --cdmx-paper: #fdfcfe;
+  --cdmx-background: #fdfcfe;
+  --cdmx-surface: #ffffff;
+  --cdmx-surface-warm: #f6f1f8;
+  --cdmx-surface-subtle: #ece4f0;
+  --cdmx-surface-hover: #f4eef7;
+
+  --cdmx-border: #ddd3e3;
+  --cdmx-border-subtle: #e9e1ee;
+  --cdmx-border-strong: var(--informe-lila-medio);
+  --cdmx-border-guinda: rgba(103, 44, 123, 0.35);
+
+  /* 4. Texto --------------------------------------------------------------- */
+  --cdmx-ink: #12151a;
+  --cdmx-text-primary: #12151a;
+  --cdmx-text-secondary: #3d4552;
+  --cdmx-text-muted: #697282;
+  --cdmx-text-on-guinda: #ffffff;
+  --cdmx-text-on-dorado: #ffffff;
+
+  /* 5. Cartografía --------------------------------------------------------- */
+  --map-land-cdmx: #ffffff;
+  --map-land-outside: #ece6f0;
+  --map-boundary-cdmx: var(--informe-morado);
+  --map-boundary-alcaldia: #8a8492;
+  --map-road-primary: #d3c8da;
+  --map-road-secondary: #e4dcea;
+  --map-label: #3d4552;
+
+  /* 6. Programas (color de su capítulo en el índice del Informe) ---------- */
+  --geo-utopias: #672c7b;
+  --geo-cablebus: #dd1982;
+  --geo-trolebus: #b82351;
+  --geo-tren-ligero: #e0427e;
+  --geo-camina-libre: #8dbf2d;
+  --geo-parques: #adca20;
+  --geo-vialidades: #069081;
+
+  /* 7. Tipografía: Roboto, como el documento impreso ----------------------- */
+  --font-institutional: 'Roboto', sans-serif;
+  --font-editorial: 'Roboto', sans-serif;
+  --font-sans: 'Roboto', system-ui, sans-serif;
+  --font-mono: 'Roboto', sans-serif;
+}

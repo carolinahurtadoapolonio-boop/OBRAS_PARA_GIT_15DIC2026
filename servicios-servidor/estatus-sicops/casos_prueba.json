@@ -1,0 +1,469 @@
+{
+ "generado": "2026-12-07T23:32:44.953Z",
+ "fuente": "ps_sicops_final (producción), lectura en transacción READ ONLY, con utils/estatusObra.js del servidor",
+ "nota": "Ids reales de obras.id y obras.clave_unica; sin nombres de obra. El estatus esperado es el que calcula hoy la regla de SICOPS sobre la base de producción; si la obra cambia (avance, contrato, estatus), el esperado cambia.",
+ "casos": [
+  {
+   "caso": "INAUGURADA, histórica",
+   "id": 1,
+   "clave_unica": "PLATSOBSE_DGCOP_BALON_BARRIO_198_CALZ_VALLEJO_198",
+   "programa": "EL BALON VUELVE AL BARRIO",
+   "entrada": {
+    "obras.estatus": "INAUGURADA",
+    "obras.modalidad_seguimiento": "HISTORICO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": true,
+    "tieneSupervision": false,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "inaugurada",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": null
+   }
+  },
+  {
+   "caso": "INAUGURADA con avance capturado < 100 %: sigue con seguimiento activo",
+   "id": 940,
+   "clave_unica": "PLATSOBSE_DGOT_PASOS_DESNIVEL_MANUEL CABALLERO_P10",
+   "programa": "REHABILITACION DE PASOS A DESNIVEL",
+   "entrada": {
+    "obras.estatus": "INAUGURADA",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": true,
+    "tieneSupervision": true,
+    "sinAvanceFisicoRegistrado": false,
+    "ultimoAvanceObraPct": 93.32
+   },
+   "esperado": {
+    "estatusObra": "inaugurada",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": true
+   }
+  },
+  {
+   "caso": "TERMINADA (escritura estándar)",
+   "id": 509,
+   "clave_unica": "PLATSOBSE_DGPEST_MANTENIMIENTO_MODULOS_POLICIAS_PLAZA_AFRICA",
+   "programa": "MANTENIMIENTO DE MODULOS DE POLICIAS",
+   "entrada": {
+    "obras.estatus": "TERMINADA",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": true,
+    "tieneSupervision": true,
+    "sinAvanceFisicoRegistrado": false,
+    "ultimoAvanceObraPct": 100
+   },
+   "esperado": {
+    "estatusObra": "terminada",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "TERMINADO (variante masculina): también es terminada",
+   "id": 961,
+   "clave_unica": "PLATSOBSE_DGSUS_AIRE_ACONDICIONADO_AIRE_ACONDICIONADO",
+   "programa": "AIRE ACONDICIONADO",
+   "entrada": {
+    "obras.estatus": "TERMINADO",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": true,
+    "tieneSupervision": false,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "terminada",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "TERMINADA sin ningún avance > 0 registrado: sinInicioFisico crudo de SQL = true, pero el modelo lo pone en false",
+   "id": 962,
+   "clave_unica": "PLATSOBSE_DGSUS_BOVEDAS_TLATELOLCO_BOVEDAS_TLATELOLCO",
+   "programa": "BÓVEDAS DE TLATELOLCO",
+   "entrada": {
+    "obras.estatus": "TERMINADO",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": true,
+    "tieneSupervision": false,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "terminada",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "CANCELADA: fuera del total",
+   "id": 538,
+   "clave_unica": "PLATSOBSE_DGPEST_123_MI_ESCUELA_RENOVAR_TRANSFORMAR_ESCUELA_TELESECUNDARIA_MATILDE_MONTOYA_LAFRAGUA",
+   "programa": "123 POR MI ESCUELA RENOVAR PARA TRANSFORMAR",
+   "entrada": {
+    "obras.estatus": "CANCELADA",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": false,
+    "tieneSupervision": false,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "cancelada",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "Camina Libre sin alcaldía ni contrato (meta sin definir)",
+   "id": 1432,
+   "clave_unica": "PLATSOBSE_DGSUS_CIUDAD_ILUMINADA_CAMINA_LIBRE_SEGURA_CAMINO_33",
+   "programa": "CIUDAD ILUMINADA CAMINA LIBRE CAMINA SEGURA",
+   "entrada": {
+    "obras.estatus": "SIN INICIAR",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": true,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": false,
+    "tieneSupervision": false,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "planeacion",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "Camina Libre CON alcaldía o contrato: ya es obra",
+   "id": 1358,
+   "clave_unica": "PLATSOBSE_DGSUS_CIUDAD_ILUMINADA_CAMINA_LIBRE_SEGURA_CAMINO_BOSQUE",
+   "programa": "CIUDAD ILUMINADA CAMINA LIBRE CAMINA SEGURA",
+   "entrada": {
+    "obras.estatus": "EN PROCESO",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": true,
+    "tieneSupervision": true,
+    "sinAvanceFisicoRegistrado": false,
+    "ultimoAvanceObraPct": 25.08
+   },
+   "esperado": {
+    "estatusObra": "obra",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "Utopía SIN INICIAR con etapa general de proyecto",
+   "id": 1487,
+   "clave_unica": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_CAMPO_TANQUE_TORRES_POTRERO",
+   "programa": "CONSTRUCCION DE 100 UTOPIAS",
+   "entrada": {
+    "obras.estatus": "SIN INICIAR",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": true,
+    "etapaGeneralActual": "Anteproyecto (proyecto)",
+    "tieneContrato": false,
+    "tieneSupervision": false,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "proyecto",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "Casa de las 3R's SIN INICIAR con etapa general de proyecto",
+   "id": 1561,
+   "clave_unica": "PLATSOBSE_DGOT_CASA_3RS_EULALIA_GUZMAN",
+   "programa": "SISTEMA PUBLICO DE CUIDADOS \"CASA DE LAS 3RS\"",
+   "entrada": {
+    "obras.estatus": "SIN INICIAR",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": true,
+    "etapaGeneralActual": "Anteproyecto (proyecto)",
+    "tieneContrato": false,
+    "tieneSupervision": false,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "proyecto",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "Utopía con etapa general de proyecto pero ya EN PROCESO: proyecto y obra a la vez, cuenta como obra",
+   "id": 1493,
+   "clave_unica": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_CAMELLON_AV_EDUARDO_MOLINA",
+   "programa": "CONSTRUCCION DE 100 UTOPIAS",
+   "entrada": {
+    "obras.estatus": "EN PROCESO",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": "Anteproyecto (proyecto)",
+    "tieneContrato": true,
+    "tieneSupervision": true,
+    "sinAvanceFisicoRegistrado": false,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "obra",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "Utopía SIN INICIAR con etapa general de obra (no de proyecto): obra sin inicio físico",
+   "id": 960,
+   "clave_unica": "PLATSOBSE_DGCOP_CONSTRUCCION_UTOPIAS_CHEROKEES",
+   "programa": "CONSTRUCCION DE 100 UTOPIAS",
+   "entrada": {
+    "obras.estatus": "SIN INICIAR",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": "Arranque (obra)",
+    "tieneContrato": true,
+    "tieneSupervision": true,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "obra",
+    "sinInicioFisico": true,
+    "sinAvanceConContrato": true,
+    "seguimientoActivo": true
+   }
+  },
+  {
+   "caso": "Programa que no es Utopía/3R, SIN INICIAR y sin etapa: obra sin inicio físico (la etapa no aplica)",
+   "id": 930,
+   "clave_unica": "PLATSOBSE_ILIFE_123_MI_ESCUELA_RENOVAR_TRANSFORMAR_CENTRO_ATENCION_MULTIPLE_NO_80",
+   "programa": "123 POR MI ESCUELA RENOVAR PARA TRANSFORMAR",
+   "entrada": {
+    "obras.estatus": "SIN INICIAR",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": false,
+    "tieneSupervision": false,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "obra",
+    "sinInicioFisico": true,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "EN PROCESO con avance > 0: sin inicio físico = false",
+   "id": 47,
+   "clave_unica": "PLATSOBSE_DGCOP_RESGUARDO_TEMP_PANTEON_MINISTERIAL_SAN_LORENZO_TEZONCO_1",
+   "programa": "CENTRO DE RESGUARDO TEMPORAL",
+   "entrada": {
+    "obras.estatus": "EN PROCESO",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": true,
+    "tieneSupervision": true,
+    "sinAvanceFisicoRegistrado": false,
+    "ultimoAvanceObraPct": 78.27
+   },
+   "esperado": {
+    "estatusObra": "obra",
+    "sinInicioFisico": false,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "EN PROCESO sin ningún avance > 0 registrado: sin inicio físico = true",
+   "id": 1603,
+   "clave_unica": "PLATSOBSE_DGOT_PUENTES_VEHICULARES_CUADRANTE_NORTE_PUENTES_VEHICULARES_POR_EMERGENCIA",
+   "programa": "REHABILITACION Y CONSTRUCCION DE PUENTES VEHICULARES",
+   "entrada": {
+    "obras.estatus": "EN PROCESO",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": true,
+    "tieneSupervision": true,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "obra",
+    "sinInicioFisico": true,
+    "sinAvanceConContrato": true,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "SIN INICIAR con contrato de obra y de supervisión: foco rojo (sinAvanceConContrato) y seguimiento activo",
+   "id": 525,
+   "clave_unica": "PLATSOBSE_DGPEST_MANTENIMIENTO_MODULOS_POLICIAS_ERMITA",
+   "programa": "MANTENIMIENTO DE MODULOS DE POLICIAS",
+   "entrada": {
+    "obras.estatus": "SIN INICIAR",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": true,
+    "tieneSupervision": true,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "obra",
+    "sinInicioFisico": true,
+    "sinAvanceConContrato": true,
+    "seguimientoActivo": true
+   }
+  },
+  {
+   "caso": "SIN INICIAR con contrato de obra pero SIN supervisión: no es sinAvanceConContrato ni seguimiento activo",
+   "id": 1619,
+   "clave_unica": "PLATSOBSE_DGSUS_REJA_PERIMETRAL_CALZADA_TLALPAN",
+   "programa": "REJA PERIMETRAL EN CALZADA DE TLALPAN",
+   "entrada": {
+    "obras.estatus": "SIN INICIAR",
+    "obras.modalidad_seguimiento": "OPERATIVO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": true,
+    "tieneSupervision": false,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "obra",
+    "sinInicioFisico": true,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  },
+  {
+   "caso": "EN PROCESO histórica (modalidad HISTORICO): el estatus no depende de la modalidad salvo PLANEACION",
+   "id": 2741,
+   "clave_unica": "PLATSOBSE_DGCOP_1_2_3_ESCUELAS_GRAL_CESAREO_CASTRO_09DJN0706L_09DJN0706L",
+   "programa": "123 POR MI ESCUELA RENOVAR PARA TRANSFORMAR",
+   "entrada": {
+    "obras.estatus": "EN PROCESO",
+    "obras.modalidad_seguimiento": "HISTORICO",
+    "metaSinDefinir": false,
+    "proyectoPorEtapa": false,
+    "etapaGeneralActual": null,
+    "tieneContrato": false,
+    "tieneSupervision": false,
+    "sinAvanceFisicoRegistrado": true,
+    "ultimoAvanceObraPct": null
+   },
+   "esperado": {
+    "estatusObra": "obra",
+    "sinInicioFisico": true,
+    "sinAvanceConContrato": false,
+    "seguimientoActivo": false
+   }
+  }
+ ],
+ "conteos": {
+  "obrasActivas": {
+   "definicion": "obras con fecha_baja IS NULL (todas las modalidades)",
+   "total": 2377,
+   "porEstatus": {
+    "planeacion": 35,
+    "proyecto": 78,
+    "obra": 709,
+    "terminada": 1071,
+    "inaugurada": 473,
+    "cancelada": 11
+   },
+   "totalEjecutivo_conPlaneacion": 2366,
+   "totalEjecutivo_sinPlaneacion": 2331,
+   "enObra_sinInicioFisico": 512,
+   "enObra_sinAvanceConContrato": 114,
+   "seguimientoActivo": {
+    "SIN INICIAR con contrato y supervisión": 102,
+    "INAUGURADA/ENTREGADO con avance < 100 %": 1
+   },
+   "valoresCrudosDeObrasEstatus": {
+    "INAUGURADA": 473,
+    "EN PROCESO": 227,
+    "TERMINADA": 1011,
+    "SIN INICIAR": 595,
+    "CANCELADA": 11,
+    "TERMINADO": 60
+   },
+   "modalidades": {
+    "HISTORICO": 1421,
+    "OPERATIVO": 956
+   }
+  },
+  "universoSecretaria": {
+   "definicion": "modalidad OPERATIVO, sin conteo_agrupado_con y sin programa de prioridad_baja (el de /api/evaluacion-obra)",
+   "total": 942,
+   "porEstatus": {
+    "planeacion": 35,
+    "proyecto": 78,
+    "obra": 688,
+    "terminada": 125,
+    "inaugurada": 7,
+    "cancelada": 9
+   },
+   "totalEjecutivo_conPlaneacion": 933,
+   "totalEjecutivo_sinPlaneacion": 898
+  }
+ }
+}
